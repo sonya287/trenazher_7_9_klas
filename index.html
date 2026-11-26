@@ -1,0 +1,3831 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Вчимося працювати в Google Таблицях та Excel: тренажер для 7–9 класів</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic & Extended Spreadsheet Tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8a6200;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Conditional formatting & Grid accents */
+      --heatmap-low: #fff1f1;
+      --heatmap-mid: #fcf4d6;
+      --heatmap-high: #defbe6;
+      --data-bar-bg: #d0e2ff;
+      --cell-selected-bg: #edf5ff;
+      --cell-ref-1: #0f62fe;
+      --cell-ref-2: #6929c4;
+      --cell-ref-3: #005d5d;
+      --grid-header-bg: #e8e8e8;
+      --row-filtered-bg: #fafafa;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-strong: 3px solid var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .helper-text {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Carbon Layers & Rules */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    /* Header & Global Controls */
+    .app-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .source-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    .control-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .tab-strip {
+      display: flex;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Progress Tile */
+    .progress-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--indicator);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .progress-pct {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      width: 100%;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: 0;
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-tertiary {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--outline-variant);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Inputs & Selects */
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      min-height: 40px;
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: var(--space-xs) var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+    .select-ctrl {
+      padding-right: var(--space-xl);
+    }
+    .textarea-ctrl {
+      min-height: 84px;
+      padding-top: var(--space-sm);
+      resize: vertical;
+    }
+    .input-ctrl.is-error {
+      border-bottom: 2px solid var(--error);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-warn {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .tag-err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Notifications */
+    .notice {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .notice-ok { border-left-color: var(--positive); }
+    .notice-err { border-left-color: var(--error); }
+    .notice-warn { border-left-color: var(--warning); }
+
+    /* Section 1: Theory & Interactive Visualizers */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .side-nav {
+      display: grid;
+      background: var(--surface-container);
+    }
+    .side-nav-item {
+      background: transparent;
+      border: 0;
+      border-top: var(--rule);
+      border-left: 2px solid transparent;
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .side-nav-item:first-child { border-top: 0; }
+    .side-nav-item:hover { background: var(--surface-container-high); }
+    .side-nav-item.is-active {
+      border-left: var(--indicator);
+      background: var(--background);
+      box-shadow: inset 0 0 0 1px var(--outline-variant);
+    }
+    .side-nav-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .theory-body {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .theory-prose {
+      max-width: 65ch;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .theory-prose ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Comparison Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .compare-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+    .compare-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .compare-table tr:nth-child(even) td {
+      background: var(--background);
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--surface-container-high);
+      padding: 0.1rem 0.35rem;
+    }
+
+    /* Interactive Concept Lab inside Theory */
+    .concept-lab {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mini-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+    .mini-grid th, .mini-grid td {
+      border: var(--rule);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .mini-grid th {
+      background: var(--surface-container);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+    .mini-grid td.is-clickable { cursor: pointer; }
+    .mini-grid td.is-selected {
+      background: var(--primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    .mini-grid td.is-ref-a { background: var(--positive-container); }
+    .mini-grid td.is-ref-b { background: var(--warning-container); }
+
+    /* Section 2: Practical Spreadsheet Simulator */
+    .trainer-shell {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .case-strip {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .case-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .case-btn:hover { background: var(--surface-container-high); }
+    .case-btn.is-active {
+      background: var(--primary-container);
+      border-bottom: var(--indicator);
+      font-weight: 600;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Spreadsheet UI */
+    .sheet-container {
+      border: var(--rule);
+      background: var(--background);
+      display: grid;
+    }
+    .sheet-ribbon {
+      background: var(--surface-container);
+      border-bottom: var(--rule);
+      padding: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .ribbon-sep {
+      width: 1px;
+      height: 24px;
+      background: var(--outline-variant);
+      margin: 0 var(--space-xs);
+    }
+    .tool-btn {
+      min-height: 34px;
+      min-width: 34px;
+      padding: 0 var(--space-sm);
+      background: var(--background);
+      border: var(--rule);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .tool-btn:hover { background: var(--surface-container-high); }
+    .tool-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .tool-select {
+      min-height: 34px;
+      background: var(--background);
+      border: var(--rule);
+      padding: 0 var(--space-sm);
+      font-size: 0.75rem;
+      color: var(--on-surface);
+    }
+
+    .formula-bar {
+      display: grid;
+      grid-template-columns: 92px 42px minmax(0, 1fr) auto;
+      border-bottom: var(--rule);
+      background: var(--background);
+      align-items: stretch;
+    }
+    .name-box-wrap {
+      border-right: var(--rule);
+      display: flex;
+      align-items: center;
+    }
+    .name-box {
+      width: 100%;
+      height: 38px;
+      border: 0;
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--on-surface);
+      padding: 0 var(--space-xs);
+    }
+    .fx-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: var(--rule);
+      font-family: var(--font-label);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .formula-input {
+      border: 0;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background: var(--background);
+      width: 100%;
+    }
+    .formula-actions {
+      display: flex;
+      border-left: var(--rule);
+    }
+
+    .grid-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 640px;
+    }
+    .sheet-table th {
+      background: var(--grid-header-bg);
+      border: var(--rule);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs);
+      text-align: center;
+      user-select: none;
+    }
+    .sheet-table th.row-hdr {
+      width: 38px;
+    }
+    .sheet-table th.is-col-active,
+    .sheet-table th.is-row-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .sheet-cell {
+      border: var(--rule);
+      height: 34px;
+      padding: 0 var(--space-xs);
+      position: relative;
+      cursor: cell;
+      font-size: 0.8125rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .sheet-cell.is-num {
+      font-family: var(--font-label);
+      text-align: right;
+    }
+    .sheet-cell.is-text { text-align: left; }
+    .sheet-cell.is-bold { font-weight: 600; }
+    .sheet-cell.align-left { text-align: left; }
+    .sheet-cell.align-center { text-align: center; }
+    .sheet-cell.align-right { text-align: right; }
+    .sheet-cell.is-selected {
+      background: var(--cell-selected-bg);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .sheet-cell.is-ref-highlight {
+      box-shadow: inset 0 0 0 2px var(--data-2);
+    }
+    .sheet-cell.is-header-row {
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+    .sheet-cell.is-error {
+      color: var(--error);
+      font-family: var(--font-label);
+    }
+    .cell-editor {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--background);
+      color: var(--on-surface);
+      z-index: 3;
+    }
+    .fill-handle {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      cursor: crosshair;
+      z-index: 4;
+    }
+    .cell-bar-bg {
+      position: absolute;
+      left: 2px;
+      top: 3px;
+      bottom: 3px;
+      background: var(--data-bar-bg);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cell-content {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      max-width: 100%;
+    }
+    .traffic-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .traffic-high { background: var(--positive); }
+    .traffic-mid { background: var(--warning); }
+    .traffic-low { background: var(--error); }
+
+    .sheet-status-bar {
+      background: var(--surface-container);
+      border-top: var(--rule);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chart Panel */
+    .chart-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-canvas-wrap {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm);
+      min-height: 290px;
+      position: relative;
+    }
+    .chart-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Section 3: Quiz & Export */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .question-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .option-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .option-btn:hover { background: var(--surface-container-high); }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--background);
+      padding: var(--space-md);
+      border-bottom: var(--indicator);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-val {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.1;
+    }
+
+    .export-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .mail-preview {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      white-space: pre-wrap;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 960px) {
+      .theory-grid, .workspace-grid, .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .kpi-strip, .chart-controls {
+        grid-template-columns: 1fr;
+      }
+      .formula-bar {
+        grid-template-columns: 68px 34px minmax(0, 1fr);
+      }
+      .formula-actions {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: var(--rule);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: var(--background); }
+      .page-grid { max-width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <span class="label-mono">Інформатика • Інтерактивний практикум</span>
+          <h1 class="headline">Вчимося працювати в <strong>Google Таблицях та Excel</strong></h1>
+          <p class="source-note">Тренажер для 7–9 класів на основі підручників з інформатики.</p>
+        </div>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-tertiary btn-compact" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="15" height="15"></i>
+            Скинути прогрес
+          </button>
+        </div>
+      </div>
+
+      <div class="control-bar no-print">
+        <div class="control-group">
+          <span class="label-mono">1. Клас навчання</span>
+          <div class="tab-strip" role="tablist" aria-label="Вибір класу">
+            <button type="button" class="tab-btn is-active" id="grade-tab-7" onclick="selectGrade(7)">7 клас</button>
+            <button type="button" class="tab-btn" id="grade-tab-8" onclick="selectGrade(8)">8 клас</button>
+            <button type="button" class="tab-btn" id="grade-tab-9" onclick="selectGrade(9)">9 клас</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="label-mono" for="difficulty-select">2. Рівень складності</label>
+          <select id="difficulty-select" class="select-ctrl" onchange="selectDifficulty(this.value)">
+            <option value="all">Усі рівні (○ ● *)</option>
+            <option value="basic">Базовий (○)</option>
+            <option value="medium">Достатній (●)</option>
+            <option value="high">Високий (*)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <span class="label-mono">3. Інтерфейс підказок</span>
+          <div class="tab-strip">
+            <button type="button" class="tab-btn is-active" id="plat-sheets" onclick="selectPlatform('sheets')">Google Таблиці</button>
+            <button type="button" class="tab-btn" id="plat-excel" onclick="selectPlatform('excel')">MS Excel</button>
+          </div>
+        </div>
+
+        <div class="progress-tile">
+          <div class="progress-row">
+            <span class="label-mono">Загальний прогрес</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="helper-text" id="progress-summary">Теми: 0/10 • Кейси: 0/7 • Тести: 0/18</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: INTERACTIVE THEORY -->
+    <section aria-labelledby="theory-heading">
+      <div class="section-head">
+        <div>
+          <span class="label-mono" id="theory-grade-kicker">Розділ 1 • 7 клас</span>
+          <h2 class="section-title" id="theory-heading">Теорія, порівняння інтерфейсів та <strong>інтерактивні моделі</strong></h2>
+        </div>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-secondary btn-compact" id="btn-mark-topic" onclick="toggleTopicComplete()">
+            <i data-lucide="check" width="15" height="15"></i>
+            Позначити тему вивченою
+          </button>
+        </div>
+      </div>
+
+      <div class="theory-grid">
+        <nav class="side-nav no-print" id="topic-nav" aria-label="Теми обраного класу"></nav>
+
+        <article class="layer theory-body" id="theory-content">
+          <div class="header-top">
+            <div>
+              <span class="tag" id="topic-diff-tag">Базовий (○)</span>
+              <h3 class="subhead" id="topic-title" style="margin-top: var(--space-xs);">Завантаження теми…</h3>
+            </div>
+            <button type="button" class="btn btn-primary btn-compact no-print" id="btn-open-case" onclick="openTopicCaseInTrainer()">
+              <i data-lucide="table" width="15" height="15"></i>
+              Відкрити кейс у тренажері
+            </button>
+          </div>
+
+          <div class="theory-prose" id="topic-prose"></div>
+
+          <div>
+            <span class="label-mono">Порівняння інтерфейсів: Google Таблиці та MS Excel</span>
+            <table class="compare-table" style="margin-top: var(--space-xs);">
+              <thead>
+                <tr>
+                  <th>Операція</th>
+                  <th>Google Таблиці</th>
+                  <th>MS Excel</th>
+                </tr>
+              </thead>
+              <tbody id="topic-compare-body"></tbody>
+            </table>
+          </div>
+
+          <div class="concept-lab" id="concept-lab">
+            <span class="label-mono" id="lab-title">Інтерактивна демонстрація</span>
+            <div id="lab-body"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SPREADSHEET TRAINER -->
+    <section id="trainer-section" aria-labelledby="trainer-heading">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">Розділ 2 • Практикум у реальному часі</span>
+          <h2 class="section-title" id="trainer-heading">Інтерактивний <strong>табличний тренажер</strong> і побудова діаграм</h2>
+        </div>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-tertiary btn-compact" onclick="exportSheetCsv()">
+            <i data-lucide="download" width="15" height="15"></i>
+            Експорт таблиці (.CSV)
+          </button>
+        </div>
+      </div>
+
+      <div class="trainer-shell">
+        <div class="case-strip no-print" id="case-strip"></div>
+
+        <div class="notice" id="task-banner">
+          <div style="flex: 1; display: grid; gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <strong id="task-title">Практичне завдання</strong>
+              <span class="tag" id="task-status-tag">Очікує перевірки</span>
+            </div>
+            <p style="margin: 0;" id="task-desc"></p>
+            <p class="helper-text" id="task-hint" hidden></p>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-primary btn-compact" onclick="verifyCurrentTask()">
+                <i data-lucide="check-circle-2" width="15" height="15"></i>
+                Перевірити завдання
+              </button>
+              <button type="button" class="btn btn-secondary btn-compact" onclick="toggleTaskHint()">
+                <i data-lucide="lightbulb" width="15" height="15"></i>
+                Підказка
+              </button>
+              <button type="button" class="btn btn-ghost btn-compact" onclick="resetCurrentCase()">
+                Відновити початкові дані
+              </button>
+            </div>
+            <p class="helper-text" id="task-feedback"></p>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Left 8 cols: Spreadsheet Grid -->
+          <div class="sheet-container">
+            <div class="sheet-ribbon no-print">
+              <button type="button" class="tool-btn" id="tool-bold" title="Жирний шрифт" onclick="toggleCellBold()"><strong>B</strong></button>
+              <button type="button" class="tool-btn" title="Вирівняти ліворуч" onclick="setCellAlign('left')"><i data-lucide="align-left" width="14" height="14"></i></button>
+              <button type="button" class="tool-btn" title="По центру" onclick="setCellAlign('center')"><i data-lucide="align-center" width="14" height="14"></i></button>
+              <button type="button" class="tool-btn" title="Вирівняти праворуч" onclick="setCellAlign('right')"><i data-lucide="align-right" width="14" height="14"></i></button>
+              <span class="ribbon-sep"></span>
+              <select class="tool-select" id="tool-numfmt" aria-label="Формат числа" onchange="setCellNumFormat(this.value)">
+                <option value="auto">Формат: Авто</option>
+                <option value="num2">Число (0.00)</option>
+                <option value="pct">Відсоток (%)</option>
+                <option value="uah">Гривня (₴)</option>
+              </select>
+              <span class="ribbon-sep"></span>
+              <button type="button" class="tool-btn" title="Перемкнути тип посилання F4" onclick="cycleF4InFormula()">F4 ($)</button>
+              <button type="button" class="tool-btn" title="Протягнути формулу або послідовність вниз" onclick="autoFillDirection('down')">Протягнути ↓</button>
+              <button type="button" class="tool-btn" title="Протягнути формулу або послідовність праворуч" onclick="autoFillDirection('right')">Протягнути →</button>
+              <span class="ribbon-sep"></span>
+              <button type="button" class="tool-btn" title="Сортувати стовпець за зростанням" onclick="sortBySelectedCol('asc')">A→Я</button>
+              <button type="button" class="tool-btn" title="Сортувати стовпець за спаданням" onclick="sortBySelectedCol('desc')">Я→A</button>
+              <select class="tool-select" id="tool-condfmt" aria-label="Умовне форматування" onchange="applyConditionalRule(this.value)">
+                <option value="none">Умовне форм.: Немає</option>
+                <option value="gt_threshold">Виділити &gt; порогу</option>
+                <option value="color_scale">Кольорова шкала</option>
+                <option value="data_bars">Гістограми (смужки)</option>
+                <option value="traffic_lights">Піктограми (світлофор)</option>
+              </select>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="sheet-ribbon no-print" style="background: var(--background);">
+              <label class="label-mono" for="filter-expr">Фільтр рядків (за активним стовпцем):</label>
+              <input type="text" id="filter-expr" class="tool-select" style="width: 140px;" placeholder="напр. >8 або Сокол">
+              <button type="button" class="tool-btn" onclick="applyRowFilter()">Застосувати</button>
+              <button type="button" class="tool-btn" onclick="clearRowFilter()">Очистити фільтр</button>
+              <span class="helper-text" id="platform-ribbon-hint"></span>
+            </div>
+
+            <!-- Formula Bar -->
+            <div class="formula-bar">
+              <div class="name-box-wrap">
+                <input type="text" id="name-box" class="name-box" aria-label="Поле імені клітинки" title="Адреса або ім'я клітинки (Enter щоб задати ім'я)" onkeydown="handleNameBoxKey(event)">
+              </div>
+              <div class="fx-badge">fx</div>
+              <input type="text" id="formula-input" class="formula-input" aria-label="Рядок формул" placeholder="Введіть значення або формулу, напр. =SUM(B2:B6)" oninput="handleFormulaTyping(this.value)" onkeydown="handleFormulaKey(event)">
+              <div class="formula-actions">
+                <button type="button" class="tool-btn" title="Підтвердити формулу" onclick="commitFormulaInput()">✓</button>
+              </div>
+            </div>
+
+            <!-- Interactive Grid -->
+            <div class="grid-scroll">
+              <table class="sheet-table" id="sheet-table" aria-label="Інтерактивна електронна таблиця"></table>
+            </div>
+
+            <div class="sheet-status-bar">
+              <span id="cell-info-bar">Клітинка: A1 • Значення: —</span>
+              <span id="selection-stats">Підказка: двічі клікніть клітинку або пишіть у рядку fx.</span>
+            </div>
+          </div>
+
+          <!-- Right 4 cols: Live Chart Builder -->
+          <aside class="chart-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="label-mono">Конструктор діаграм</span>
+              <span class="tag">Динамічна</span>
+            </div>
+
+            <div class="chart-controls">
+              <div class="field">
+                <label for="chart-type">Тип діаграми</label>
+                <select id="chart-type" class="select-ctrl" onchange="renderLiveChart()">
+                  <option value="bar">Стовпчаста</option>
+                  <option value="pie">Секторна</option>
+                  <option value="line">Графік (лінійна)</option>
+                  <option value="scatter">Точкова (X, Y)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="chart-title-input">Назва діаграми</label>
+                <input type="text" id="chart-title-input" class="input-ctrl" value="Діаграма даних" oninput="renderLiveChart()">
+              </div>
+              <div class="field">
+                <label for="chart-labels-range">Діапазон підписів (X)</label>
+                <input type="text" id="chart-labels-range" class="input-ctrl" value="A2:A6" onchange="renderLiveChart()">
+              </div>
+              <div class="field">
+                <label for="chart-values-range">Діапазон значень (Y)</label>
+                <input type="text" id="chart-values-range" class="input-ctrl" value="D2:D6" onchange="renderLiveChart()">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <label style="display: inline-flex; align-items: center; gap: var(--space-xs); font-size: 0.8125rem; cursor: pointer;">
+                <input type="checkbox" id="chart-show-legend" checked onchange="renderLiveChart()">
+                Легенда
+              </label>
+              <label style="display: inline-flex; align-items: center; gap: var(--space-xs); font-size: 0.8125rem; cursor: pointer;">
+                <input type="checkbox" id="chart-show-values" onchange="renderLiveChart()">
+                Підписи даних
+              </label>
+            </div>
+
+            <div class="chart-canvas-wrap">
+              <canvas id="live-chart" style="min-height: 260px;"></canvas>
+            </div>
+            <p class="helper-text" id="chart-note">Змінюйте числа в таблиці — діаграма оновиться автоматично.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: QUIZ, PDF EXPORT & TEACHER EMAIL -->
+    <section aria-labelledby="quiz-heading">
+      <div class="section-head">
+        <div>
+          <span class="label-mono" id="quiz-grade-kicker">Розділ 3 • Самоперевірка та звітність</span>
+          <h2 class="section-title" id="quiz-heading">Проміжний тест, <strong>експорт у .PDF</strong> та надсилання вчителю</h2>
+        </div>
+      </div>
+
+      <div class="quiz-grid">
+        <!-- Quiz Column -->
+        <div class="question-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="label-mono" id="quiz-counter">Питання 1 з 6</span>
+            <div class="btn-row" id="quiz-dots"></div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <span class="label-mono">Бали у тесті</span>
+              <span class="kpi-val" id="kpi-score">0/6</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="label-mono">Оцінка (12-б.)</span>
+              <span class="kpi-val" id="kpi-grade12">—</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="label-mono">Кейсів складено</span>
+              <span class="kpi-val" id="kpi-cases">0/7</span>
+            </div>
+          </div>
+
+          <div id="quiz-body" style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <span class="tag" id="quiz-q-diff">Базовий</span>
+              <span class="label-mono" id="quiz-q-type">Тестове питання</span>
+            </div>
+            <h3 class="subhead" id="quiz-question-text"></h3>
+            <div id="quiz-input-area"></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-compact" id="btn-check-q" onclick="checkCurrentQuizAnswer()">Перевірити відповідь</button>
+              <button type="button" class="btn btn-tertiary btn-compact" onclick="prevQuizQuestion()">← Попереднє</button>
+              <button type="button" class="btn btn-tertiary btn-compact" onclick="nextQuizQuestion()">Наступне →</button>
+            </div>
+            <div class="notice" id="quiz-feedback" hidden>
+              <p style="margin: 0;" id="quiz-feedback-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export & Teacher Email Column -->
+        <div class="layer export-stack">
+          <h3 class="subhead">Оформлення звіту та відправка вчителю</h3>
+
+          <div class="field">
+            <label for="student-name">Прізвище та ім’я учня</label>
+            <input type="text" id="student-name" class="input-ctrl" placeholder="Наприклад: Коваленко Максим" oninput="saveProfileInput()">
+          </div>
+
+          <div class="chart-controls">
+            <div class="field">
+              <label for="student-class">Клас</label>
+              <input type="text" id="student-class" class="input-ctrl" placeholder="8-А" oninput="saveProfileInput()">
+            </div>
+            <div class="field">
+              <label for="teacher-email">Email вчителя</label>
+              <input type="email" id="teacher-email" class="input-ctrl" placeholder="teacher@school.ua" oninput="saveProfileInput()">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="student-comment">Коментар або запитання вчителю (необов’язково)</label>
+            <textarea id="student-comment" class="textarea-ctrl" placeholder="Вкажіть виконані кейси чи запитання…" oninput="saveProfileInput()"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="downloadPdfReport()">
+              <i data-lucide="file-down" width="16" height="16"></i>
+              Завантажити звіт (.PDF)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="printReport()">
+              <i data-lucide="printer" width="16" height="16"></i>
+              Друк / Зберегти PDF
+            </button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-tertiary btn-compact" onclick="sendEmailToTeacher()">
+              <i data-lucide="mail" width="15" height="15"></i>
+              Надіслати на пошту вчителя
+            </button>
+            <button type="button" class="btn btn-tertiary btn-compact" onclick="copyReportText()">
+              <i data-lucide="copy" width="15" height="15"></i>
+              Скопіювати текст звіту
+            </button>
+            <button type="button" class="btn btn-ghost btn-compact" onclick="exportQuizCsv()">
+              Протокол (.CSV)
+            </button>
+          </div>
+
+          <p class="helper-text" id="export-status"></p>
+
+          <div>
+            <span class="label-mono">Попередній перегляд листа для вчителя</span>
+            <pre class="mail-preview" id="mail-preview-box"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Джерела: підручники з інформатики для 7–9 класів (О. В. Коршунова, Й. Я. Ривкінд, Т. В. Трищук, Біос).</span>
+      <span>Підтримка локального збереження прогресу активна.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       1. CURRICULUM DATA (GROUNDED IN UKRAINIAN TEXTBOOKS 7-9)
+       ============================================================ */
+    const TOPICS_BY_GRADE = {
+      7: [
+        {
+          id: `g7_t1`,
+          title: `Основи електронних таблиць, типи даних та адресація`,
+          diff: `basic`,
+          diffLabel: `Базовий (○)`,
+          caseId: `c7_1`,
+          prose: `
+            <p><strong>Електронна таблиця</strong> — це комп’ютерне подання таблиці, що складається з <strong>рядків</strong> (нумеруються числами: 1, 2, 3…) та <strong>стовпців</strong> (позначаються літерами латинського алфавіту: A, B, C…).</p>
+            <ul>
+              <li><strong>Клітинка</strong> — перетин стовпця і рядка (наприклад, <span class="mono-code">B4</span>).</li>
+              <li><strong>Діапазон клітинок</strong> — прямокутна група суміжних клітинок, що задається адресами верхньої лівої та правої нижньої клітинок через двокрапку (<span class="mono-code">A2:D6</span>).</li>
+              <li><strong>Типи даних:</strong> текст (за замовчуванням вирівнюється ліворуч), числа та дати (вирівнюються праворуч), формули (завжди починаються зі знака <span class="mono-code">=</span>).</li>
+            </ul>
+          `,
+          compare: [
+            [`Поле імені (адреса клітинки)`, `Ліворуч над стовпцем A`, `Ліворуч під стрічкою`],
+            [`Рядок формул (fx)`, `Над заголовками стовпців`, `Над аркушем (увімк. на вкладці Вигляд)`],
+            [`Додавання аркуша`, `Кнопка «+» у нижньому лівому куті`, `Кнопка «+» біля ярликів аркушів`]
+          ],
+          labType: `addressing7`
+        },
+        {
+          id: `g7_t2`,
+          title: `Автозаповнення (послідовності, дати) та прості формули`,
+          diff: `basic`,
+          diffLabel: `Базовий (○)`,
+          caseId: `c7_1`,
+          prose: `
+            <p><strong>Маркер заповнення</strong> (квадратик у правому нижньому куті виділеної клітинки) автоматизує введення послідовностей і копіювання формул.</p>
+            <ul>
+              <li><strong>Послідовності:</strong> якщо виділити <span class="mono-code">1</span> і <span class="mono-code">2</span> та протягнути маркер, таблиця продовжить <span class="mono-code">3, 4, 5…</span>. Так само працюють дати й дні тижня (<span class="mono-code">Пн, Вт…</span>).</li>
+              <li><strong>Відносні посилання:</strong> під час копіювання формули адреса змінюється відповідно до зміщення. Наприклад, формула <span class="mono-code">=B2*C2</span> у клітинці <span class="mono-code">D2</span> при протягуванні в <span class="mono-code">D3</span> автоматично стане <span class="mono-code">=B3*C3</span>.</li>
+            </ul>
+          `,
+          compare: [
+            [`Протягування послідовності`, `Виділити 2 клітинки та потягнути синій маркер`, `Виділити 2 клітинки та потягнути зелений маркер`],
+            [`Ознака формули`, `Знак = на початку виразу`, `Знак = на початку виразу`],
+            [`Арифметичні дії`, `+ , - , * , / , ^ (степінь)`, `+ , - , * , / , ^ (степінь)`]
+          ],
+          labType: `relshift7`
+        },
+        {
+          id: `g7_t3`,
+          title: `Базове та умовне форматування клітинок`,
+          diff: `medium`,
+          diffLabel: `Достатній (●)`,
+          caseId: `c7_2`,
+          prose: `
+            <p><strong>Умовне форматування</strong> — це зручний спосіб автоматично виділити клітинки зі значеннями певного типу або знайти помилкові записи.</p>
+            <ul>
+              <li><strong>Базове форматування:</strong> межі, колір заливки, накреслення, числовий формат (грошовий ₴, відсотковий %, дата).</li>
+              <li><strong>Умовне форматування:</strong> задається правило (наприклад, «більше ніж 8» виділити зеленим), і колір клітинки оновлюється автоматично при зміні даних.</li>
+            </ul>
+          `,
+          compare: [
+            [`Числовий формат (₴, %)`, `Формат → Числа`, `Основне → Число`],
+            [`Умовне форматування`, `Формат → Умовне форматування`, `Основне → Стилі → Умовне форматування`],
+            [`Межі та заливка`, `Панель інструментів (іконка сітки / відро)`, `Основне → Шрифт`]
+          ],
+          labType: `condfmt7`
+        }
+      ],
+      8: [
+        {
+          id: `g8_t1`,
+          title: `Підсумкові статистичні функції (SUM, AVERAGE, MIN, MAX, COUNT)`,
+          diff: `basic`,
+          diffLabel: `Базовий (○)`,
+          caseId: `c8_1`,
+          prose: `
+            <p>Для швидкого аналізу великих масивів чисел використовують вбудовані статистичні функції. Вони приймають діапазон клітинок як аргумент:</p>
+            <ul>
+              <li><span class="mono-code">=SUM(B2:B7)</span> — сума чисел у діапазоні;</li>
+              <li><span class="mono-code">=AVERAGE(B2:B7)</span> — середнє арифметичне;</li>
+              <li><span class="mono-code">=MIN(B2:B7)</span> та <span class="mono-code">=MAX(B2:B7)</span> — найменше та найбільше значення;</li>
+              <li><span class="mono-code">=COUNT(B2:B7)</span> — кількість клітинок, що містять числа.</li>
+            </ul>
+          `,
+          compare: [
+            [`Швидка сума (Автосума)`, `Панель → Σ Функції → SUM`, `Основне / Формули → Автосума (Σ)`],
+            [`Назви функцій`, `Англомовні (SUM, AVERAGE) або локалізовані`, `Англомовні (Excel EN) або СУМ, СРЗНАЧ (укр.)`],
+            [`Роздільник аргументів`, `Кома (,) або крапка з комою (;)`, `Крапка з комою (;) в українській локалі`]
+          ],
+          labType: `stats8`
+        },
+        {
+          id: `g8_t2`,
+          title: `Побудова, аналіз та елементи діаграм`,
+          diff: `medium`,
+          diffLabel: `Достатній (●)`,
+          caseId: `c8_1`,
+          prose: `
+            <p><strong>Діаграма</strong> — це графічне подання числових даних геометричними фігурами, яке дозволяє швидко оцінити співвідношення величин.</p>
+            <ul>
+              <li><strong>Стовпчаста (гістограма):</strong> порівняння значень за категоріями.</li>
+              <li><strong>Секторна:</strong> відображення часток цілого (будується лише для <strong>одного</strong> ряду даних!).</li>
+              <li><strong>Графік (лінійна):</strong> динаміка змін у часі. <strong>Точкова:</strong> зв’язок між двома числовими величинами.</li>
+              <li><strong>Динамічність:</strong> у табличному процесорі зміна числа у клітинці миттєво перебудовує діаграму.</li>
+            </ul>
+          `,
+          compare: [
+            [`Створити діаграму`, `Вставлення → Діаграма`, `Вставлення → Діаграми`],
+            [`Редагування елементів`, `Бічна панель «Редактор діаграм»`, `Тимчасові вкладки «Конструктор діаграм» і «Формат»`],
+            [`Об’єкти діаграми`, `Назва, легенда, осі, ряди, підписи даних`, `Область діаграми, область побудови, легенда, осі`]
+          ],
+          labType: `chartAnatomy8`
+        },
+        {
+          id: `g8_t3`,
+          title: `Сортування та фільтрація даних`,
+          diff: `medium`,
+          diffLabel: `Достатній (●)`,
+          caseId: `c8_2`,
+          prose: `
+            <p>Впорядкування та відбір записів допомагають знаходити потрібні відомості без видалення даних:</p>
+            <ul>
+              <li><strong>Сортування:</strong> впорядкування рядків за зростанням (<span class="mono-code">А→Я</span>, <span class="mono-code">0→9</span>) або спаданням (<span class="mono-code">Я→А</span>, <span class="mono-code">9→0</span>). Можливе сортування за кількома стовпцями послідовно.</li>
+              <li><strong>Фільтрування:</strong> вибір рядків, які відповідають певній умові (числові або текстові фільтри). Решта рядків не видаляються, а <strong>тимчасово приховуються</strong>.</li>
+            </ul>
+          `,
+          compare: [
+            [`Увімкнути фільтр`, `Дані → Створити фільтр`, `Дані → Сортування й фільтр → Фільтр`],
+            [`Багаторівневе сортування`, `Дані → Сортувати діапазон → Додаткові параметри`, `Дані → Сортування й фільтр → Сортувати`],
+            [`Скасувати фільтр`, `Дані → Вимкнути фільтр`, `Дані → Очистити`]
+          ],
+          labType: `sortFilter8`
+        }
+      ],
+      9: [
+        {
+          id: `g9_t1`,
+          title: `Абсолютні ($A$1), мішані ($A1, A$1) посилання та імена клітинок`,
+          diff: `basic`,
+          diffLabel: `Базовий (○)`,
+          caseId: `c9_1`,
+          prose: `
+            <p>Символ <span class="mono-code">$</span> «заморожує» координату при копіюванні формули:</p>
+            <ul>
+              <li><strong>Відносне</strong> (<span class="mono-code">C3</span>): при копіюванні змінюються і стовпець, і рядок.</li>
+              <li><strong>Абсолютне</strong> (<span class="mono-code">$C$2</span>): при копіюванні не змінюється ані стовпець, ані рядок.</li>
+              <li><strong>Мішане</strong> (<span class="mono-code">$B4</span> або <span class="mono-code">C$3</span>): фіксується тільки стовпець або тільки рядок.</li>
+              <li><strong>Клавіша F4</strong> під час редагування формули циклічно змінює вид посилання: <span class="mono-code">C8 → $C$8 → C$8 → $C8</span>.</li>
+              <li><strong>Ім’я клітинки</strong> (напр., <span class="mono-code">курс</span>) при копіюванні поводиться як абсолютне посилання.</li>
+            </ul>
+          `,
+          compare: [
+            [`Зміна типу посилання`, `Клавіша F4 у рядку формул`, `Клавіша F4 у рядку формул`],
+            [`Задати ім’я клітинці`, `Дані → Іменовані діапазони (або Поле імені)`, `Поле імені ліворуч або Формули → Визначити ім’я`],
+            [`Використання у формулі`, `=B4*курс або =B4*$C$2`, `=B4*курс або =B4*$C$2`]
+          ],
+          labType: `absMixed9`
+        },
+        {
+          id: `g9_t2`,
+          title: `Логічні функції (IF/ЯКЩО, AND, OR) та розширене умовне форматування`,
+          diff: `medium`,
+          diffLabel: `Достатній (●)`,
+          caseId: `c9_2`,
+          prose: `
+            <p><strong>Логічні вирази</strong> використовують знаки порівняння (<span class="mono-code">&gt;, &lt;, =, &lt;&gt;, &gt;=, &lt;=</span>) і набувають значення <span class="mono-code">TRUE</span> або <span class="mono-code">FALSE</span>.</p>
+            <ul>
+              <li><span class="mono-code">=IF(умова; якщо_істина; якщо_хибність)</span> — розгалуження в обчисленнях (наприклад, нарахування премії 20%, якщо план виконано).</li>
+              <li><span class="mono-code">AND(умова1; умова2)</span> — істина, коли виконуються <strong>усі</strong> умови; <span class="mono-code">OR(...)</span> — коли виконується <strong>хоча б одна</strong>.</li>
+              <li><strong>Розширене умовне форматування:</strong> <em>Гістограми</em> (смужки всередині клітинки), <em>Кольорові шкали</em> (градієнт від мінімуму до максимуму) та <em>Набори піктограм</em> (світлофори, стрілки).</li>
+            </ul>
+          `,
+          compare: [
+            [`Синтаксис умови`, `=IF(B2>=C2; B2*0.2; 0)`, `=IF(B2>=C2; B2*0.2; 0) або =ЯКЩО(...)`],
+            [`Кольорові шкали`, `Формат → Умовне форматування → Шкала кольорів`, `Основне → Умовне форматування → Кольорові шкали`],
+            [`Смужки даних / Піктограми`, `Через правило / розширення`, `Вбудовані меню «Гістограми» та «Набори піктограм»`]
+          ],
+          labType: `logic9`
+        },
+        {
+          id: `g9_t3`,
+          title: `Математичне, фінансове й фізичне моделювання та імпорт/експорт`,
+          diff: `high`,
+          diffLabel: `Високий (*)`,
+          caseId: `c9_3`,
+          prose: `
+            <p>Табличний процесор є зручним середовищем для комп’ютерного моделювання реальних процесів:</p>
+            <ul>
+              <li><strong>Графіки функцій:</strong> введіть аргументи <span class="mono-code">x</span> автозаповненням з фіксованим кроком, обчисліть <span class="mono-code">y</span> за формулою та побудуйте <strong>точкову діаграму</strong>.</li>
+              <li><strong>Фінансова модель (депозит):</strong> складні відсотки з абсолютним посиланням на річну ставку <span class="mono-code">=B4*(1+$C$2)</span>.</li>
+              <li><strong>Фізична модель руху:</strong> шлях при рівноприскореному русі <span class="mono-code">S = v0*t + (a*t^2)/2</span>.</li>
+              <li><strong>Імпорт / Експорт:</strong> обмін даними у форматах <span class="mono-code">.xlsx</span>, <span class="mono-code">.csv</span>, <span class="mono-code">.txt</span>, <span class="mono-code">.pdf</span>.</li>
+            </ul>
+          `,
+          compare: [
+            [`Імпорт текстових даних (.csv/.txt)`, `Файл → Імпортувати`, `Дані → Отримання та перетворення → З тексту/CSV`],
+            [`Експорт у PDF або CSV`, `Файл → Завантажити → PDF / CSV`, `Файл → Експорт / Зберегти як → PDF / CSV`],
+            [`Графік функції y(x)`, `Точкова діаграма (плавні лінії)`, `Точкова з гладкими кривими`]
+          ],
+          labType: `model9`
+        }
+      ]
+    };
+
+    /* ============================================================
+       2. PRACTICAL CASES FOR SPREADSHEET SIMULATOR
+       ============================================================ */
+    const PRACTICAL_CASES = [
+      {
+        id: `c7_1`,
+        grade: 7,
+        diff: `basic`,
+        title: `7.1 Шкільний ярмарок`,
+        desc: `Введіть у клітинку D2 формулу =B2*C2 (Ціна × Кількість), потім використайте кнопку «Протягнути ↓» або маркер заповнення до D6. У D7 обчисліть загальну суму формулою =SUM(D2:D6).`,
+        hint: `Виділіть D2, введіть =B2*C2 і натисніть Enter. Потім виділіть D2 і натисніть «Протягнути ↓» кілька разів (до D6). У D7 введіть =SUM(D2:D6).`,
+        chart: { type: `bar`, title: `Виторг по позиціях (₴)`, labels: `A2:A6`, values: `D2:D6` },
+        condFmt: `none`,
+        namedCells: {},
+        cells: {
+          A1: { v: `Товар`, bold: true, hdr: true }, B1: { v: `Ціна, ₴`, bold: true, hdr: true }, C1: { v: `Кількість`, bold: true, hdr: true }, D1: { v: `Вартість, ₴`, bold: true, hdr: true },
+          A2: { v: `Зошити` }, B2: { v: `25` }, C2: { v: `4` }, D2: { v: `` },
+          A3: { v: `Ручки` }, B3: { v: `18` }, C3: { v: `6` }, D3: { v: `` },
+          A4: { v: `Маркери` }, B4: { v: `45` }, C4: { v: `3` }, D4: { v: `` },
+          A5: { v: `Стікери` }, B5: { v: `30` }, C5: { v: `5` }, D5: { v: `` },
+          A6: { v: `Закладки` }, B6: { v: `15` }, C6: { v: `8` }, D6: { v: `` },
+          A7: { v: `РАЗОМ`, bold: true }, D7: { v: ``, bold: true }
+        },
+        verify: function(evalFn) {
+          const d2 = evalFn(`D2`), d6 = evalFn(`D6`), d7 = evalFn(`D7`);
+          const f2 = getRaw(`D2`), f6 = getRaw(`D6`), f7 = getRaw(`D7`);
+          if (!f2.startsWith(`=`) || Math.abs(d2.num - 100) > 0.01) return { ok: false, msg: `У клітинці D2 має бути формула =B2*C2 (результат 100).` };
+          if (!f6.startsWith(`=`) || Math.abs(d6.num - 120) > 0.01) return { ok: false, msg: `Протягніть формулу з D2 вниз до D6 (у D6 має бути 120).` };
+          if (!f7.startsWith(`=`) || Math.abs(d7.num - 613) > 0.01) return { ok: false, msg: `У D7 обчисліть підсумок формулою =SUM(D2:D6) (результат 613).` };
+          return { ok: true, msg: `Чудово! Відносні посилання скопійовано правильно, загальна сума 613 ₴.` };
+        }
+      },
+      {
+        id: `c7_2`,
+        grade: 7,
+        diff: `medium`,
+        title: `7.2 Оцінки журі`,
+        desc: `У таблиці наведено оцінки 5 суддів. У стовпці G (G2:G7) обчисліть суму балів кожного учасника (напр. =SUM(B2:F2)) і застосуйте умовне форматування «Кольорова шкала».`,
+        hint: `У G2 введіть =SUM(B2:F2) та протягніть до G7. У верхній панелі оберіть «Умовне форм.: Кольорова шкала».`,
+        chart: { type: `bar`, title: `Сума балів учасників`, labels: `A2:A7`, values: `G2:G7` },
+        condFmt: `gt_threshold`,
+        namedCells: {},
+        cells: {
+          A1: { v: `Учасник`, bold: true, hdr: true }, B1: { v: `1 суддя`, bold: true, hdr: true }, C1: { v: `2 суддя`, bold: true, hdr: true }, D1: { v: `3 суддя`, bold: true, hdr: true }, E1: { v: `4 суддя`, bold: true, hdr: true }, F1: { v: `5 суддя`, bold: true, hdr: true }, G1: { v: `Сума`, bold: true, hdr: true },
+          A2: { v: `Голуб Софія` }, B2: { v: `8` }, C2: { v: `9` }, D2: { v: `7` }, E2: { v: `8` }, F2: { v: `7` }, G2: { v: ``, bold: true },
+          A3: { v: `Кожух Олексій` }, B3: { v: `7` }, C3: { v: `8` }, D3: { v: `7` }, E3: { v: `6` }, F3: { v: `7` }, G3: { v: ``, bold: true },
+          A4: { v: `Дерев'янко Павло` }, B4: { v: `10` }, C4: { v: `9` }, D4: { v: `10` }, E4: { v: `10` }, F4: { v: `10` }, G4: { v: ``, bold: true },
+          A5: { v: `Мороз Дарина` }, B5: { v: `6` }, C5: { v: `7` }, D5: { v: `6` }, E5: { v: `6` }, F5: { v: `8` }, G5: { v: ``, bold: true },
+          A6: { v: `Зарудний Андрій` }, B6: { v: `7` }, C6: { v: `9` }, D6: { v: `8` }, E6: { v: `9` }, F6: { v: `7` }, G6: { v: ``, bold: true },
+          A7: { v: `Сокол Андрій` }, B7: { v: `8` }, C7: { v: `9` }, D7: { v: `9` }, E7: { v: `9` }, F7: { v: `7` }, G7: { v: ``, bold: true }
+        },
+        verify: function(evalFn) {
+          const g4 = evalFn(`G4`), g5 = evalFn(`G5`);
+          if (Math.abs(g4.num - 49) > 0.01 || Math.abs(g5.num - 33) > 0.01) {
+            return { ok: false, msg: `У G2:G7 мають бути формули суми, напр. =SUM(B2:F2). У Дерев’янка Павла сума 49.` };
+          }
+          if (state.condFmt !== `color_scale`) {
+            return { ok: false, msg: `Суми обчислено! Тепер увімкніть «Кольорова шкала» у списку умовного форматування.` };
+          }
+          return { ok: true, msg: `Вірно! Суми балів пораховано (лідер — 49 балів), кольорова шкала активна.` };
+        }
+      },
+      {
+        id: `c8_1`,
+        grade: 8,
+        diff: `basic`,
+        title: `8.1 Статистика та діаграма успішності`,
+        desc: `У діапазоні D2:D5 обчисліть статистичні показники для балів з інформатики (B2:B7): D2 — сума (SUM), D3 — середній бал (AVERAGE), D4 — максимум (MAX), D5 — мінімум (MIN). Перегляньте діаграму праворуч.`,
+        hint: `У D2 введіть =SUM(B2:B7), у D3 — =AVERAGE(B2:B7), у D4 — =MAX(B2:B7), у D5 — =MIN(B2:B7).`,
+        chart: { type: `bar`, title: `Бали з інформатики`, labels: `A2:A7`, values: `B2:B7` },
+        condFmt: `none`,
+        namedCells: {},
+        cells: {
+          A1: { v: `Учень`, bold: true, hdr: true }, B1: { v: `Бал`, bold: true, hdr: true }, C1: { v: `Показник`, bold: true, hdr: true }, D1: { v: `Результат`, bold: true, hdr: true },
+          A2: { v: `Андрій` }, B2: { v: `10` }, C2: { v: `Сума балів` }, D2: { v: `` },
+          A3: { v: `Богдан` }, B3: { v: `8` }, C3: { v: `Середній бал` }, D3: { v: `` },
+          A4: { v: `Вікторія` }, B4: { v: `12` }, C4: { v: `Максимум` }, D4: { v: `` },
+          A5: { v: `Ганна` }, B5: { v: `9` }, C5: { v: `Мінімум` }, D5: { v: `` },
+          A6: { v: `Дмитро` }, B6: { v: `11` }, C6: { v: `Кількість` }, D6: { v: `=COUNT(B2:B7)` },
+          A7: { v: `Олена` }, B7: { v: `10` }
+        },
+        verify: function(evalFn) {
+          const d2 = evalFn(`D2`), d3 = evalFn(`D3`), d4 = evalFn(`D4`), d5 = evalFn(`D5`);
+          if (Math.abs(d2.num - 60) > 0.01) return { ok: false, msg: `У D2 має бути =SUM(B2:B7), що дорівнює 60.` };
+          if (Math.abs(d3.num - 10) > 0.01) return { ok: false, msg: `У D3 має бути =AVERAGE(B2:B7), що дорівнює 10.` };
+          if (Math.abs(d4.num - 12) > 0.01) return { ok: false, msg: `У D4 має бути =MAX(B2:B7), що дорівнює 12.` };
+          if (Math.abs(d5.num - 8) > 0.01) return { ok: false, msg: `У D5 має бути =MIN(B2:B7), що дорівнює 8.` };
+          return { ok: true, msg: `Бездоганно! Усі 4 статистичні функції працюють коректно.` };
+        }
+      },
+      {
+        id: `c8_2`,
+        grade: 8,
+        diff: `medium`,
+        title: `8.2 Сортування та фільтрація продажів`,
+        desc: `Відсортуйте таблицю за спаданням кількості продажів (клікніть B2 і натисніть Я→A), а потім відфільтруйте рядки, де продажі > 50.`,
+        hint: `Виділіть клітинку у стовпці B (наприклад, B2) і натисніть кнопку «Я→A». У полі фільтра введіть >50 і натисніть «Застосувати».`,
+        chart: { type: `pie`, title: `Частка продажів`, labels: `A2:A7`, values: `B2:B7` },
+        condFmt: `none`,
+        namedCells: {},
+        cells: {
+          A1: { v: `Категорія`, bold: true, hdr: true }, B1: { v: `Продажі, шт.`, bold: true, hdr: true }, C1: { v: `Виторг, ₴`, bold: true, hdr: true },
+          A2: { v: `Миші` }, B2: { v: `42` }, C2: { v: `18900` },
+          A3: { v: `Клавіатури` }, B3: { v: `68` }, C3: { v: `54400` },
+          A4: { v: `Навушники` }, B4: { v: `85` }, C4: { v: `76500` },
+          A5: { v: `Килимки` }, B5: { v: `30` }, C5: { v: `7500` },
+          A6: { v: `Флешки` }, B6: { v: `94` }, C6: { v: `28200` },
+          A7: { v: `Кабелі` }, B7: { v: `55` }, C7: { v: `9900` }
+        },
+        verify: function(evalFn) {
+          const b2 = evalFn(`B2`).num;
+          if (b2 < 90) return { ok: false, msg: `Спочатку відсортуйте стовпець B за спаданням (Я→A), щоб 94 стало першим.` };
+          if (!state.activeFilter || !state.activeFilter.expr.includes(`50`)) {
+            return { ok: false, msg: `Сортування виконано! Тепер у полі фільтра (при активному стовпці B) введіть >50 та натисніть «Застосувати».` };
+          }
+          return { ok: true, msg: `Чудово! Дані відсортовано за спаданням і відфільтровано записи > 50.` };
+        }
+      },
+      {
+        id: `c9_1`,
+        grade: 9,
+        diff: `basic`,
+        title: `9.1 Преміальний фонд`,
+        desc: `Класична задача: у клітинці C2 міститься відсоток преміального фонду (20%). Введіть у C4 формулу =B4*$C$2 з абсолютним посиланням на $C$2 і протягніть її до C7.`,
+        hint: `У C4 введіть =B4*$C$2 (можна натиснути кнопку F4 ($) після введення =B4*C2). Потім виділіть C4 і натисніть «Протягнути ↓» до C7.`,
+        chart: { type: `bar`, title: `Прибуток та преміальний фонд`, labels: `A4:A7`, values: `B4:C7` },
+        condFmt: `none`,
+        namedCells: { C2: `відсоток` },
+        cells: {
+          A1: { v: `Розрахунок преміального фонду`, bold: true },
+          A2: { v: `Відсоток премії:` }, C2: { v: `0.2`, fmt: `pct`, bold: true },
+          A3: { v: `Фірма`, bold: true, hdr: true }, B3: { v: `Прибуток, ₴`, bold: true, hdr: true }, C3: { v: `Премія, ₴`, bold: true, hdr: true },
+          A4: { v: `Оріон` }, B4: { v: `150000` }, C4: { v: `` },
+          A5: { v: `Світанок` }, B5: { v: `220000` }, C5: { v: `` },
+          A6: { v: `Карпати` }, B6: { v: `180000` }, C6: { v: `` },
+          A7: { v: `Дніпро` }, B7: { v: `250000` }, C7: { v: `` }
+        },
+        verify: function(evalFn) {
+          const c4 = evalFn(`C4`).num, c7 = evalFn(`C7`).num;
+          const f4 = getRaw(`C4`), f7 = getRaw(`C7`);
+          if (!f4.includes(`$C$2`) && !f4.toLowerCase().includes(`відсоток`)) {
+            return { ok: false, msg: `У C4 використайте абсолютне посилання $C$2 (наприклад, =B4*$C$2).` };
+          }
+          if (Math.abs(c4 - 30000) > 1 || Math.abs(c7 - 50000) > 1) {
+            return { ok: false, msg: `Протягніть формулу з C4 до C7. У C4 має бути 30000, а в C7 — 50000.` };
+          }
+          if (!f7.includes(`$C$2`) && !f7.toLowerCase().includes(`відсоток`)) {
+            return { ok: false, msg: `При копіюванні в C7 посилання на $C$2 повинно залишитися абсолютним!` };
+          }
+          return { ok: true, msg: `Блискуче! Абсолютне посилання $C$2 не модифікувалося при копіюванні.` };
+        }
+      },
+      {
+        id: `c9_2`,
+        grade: 9,
+        diff: `medium`,
+        title: `9.2 Логічна функція IF (Премії)`,
+        desc: `Нарахуйте працівнику премію 20% від окладу (стовпець D), якщо він перевиконав план (Факт > План, тобто C2>B2), і 0 в іншому випадку. Формула у E2: =IF(C2>B2; D2*0.2; 0). Протягніть до E6.`,
+        hint: `У E2 введіть =IF(C2>B2; D2*0.2; 0) або =ЯКЩО(C2>B2; D2*0.2; 0), потім протягніть формулу вниз до E6.`,
+        chart: { type: `bar`, title: `Нараховані премії (₴)`, labels: `A2:A6`, values: `E2:E6` },
+        condFmt: `data_bars`,
+        namedCells: {},
+        cells: {
+          A1: { v: `Працівник`, bold: true, hdr: true }, B1: { v: `План`, bold: true, hdr: true }, C1: { v: `Факт`, bold: true, hdr: true }, D1: { v: `Оклад, ₴`, bold: true, hdr: true }, E1: { v: `Премія, ₴`, bold: true, hdr: true },
+          A2: { v: `Мельник` }, B2: { v: `100` }, C2: { v: `125` }, D2: { v: `18000` }, E2: { v: `` },
+          A3: { v: `Ткаченко` }, B3: { v: `100` }, C3: { v: `95` }, D3: { v: `16000` }, E3: { v: `` },
+          A4: { v: `Бондар` }, B4: { v: `120` }, C4: { v: `140` }, D4: { v: `20000` }, E4: { v: `` },
+          A5: { v: `Савченко` }, B5: { v: `110` }, C5: { v: `110` }, D5: { v: `17500` }, E5: { v: `` },
+          A6: { v: `Лисенко` }, B6: { v: `90` }, C6: { v: `115` }, D6: { v: `15000` }, E6: { v: `` }
+        },
+        verify: function(evalFn) {
+          const e2 = evalFn(`E2`).num, e3 = evalFn(`E3`).num, e4 = evalFn(`E4`).num, e5 = evalFn(`E5`).num, e6 = evalFn(`E6`).num;
+          const f2 = getRaw(`E2`).toUpperCase();
+          if (!f2.includes(`IF(`) && !f2.includes(`ЯКЩО(`)) {
+            return { ok: false, msg: `У клітинці E2 використайте логічну функцію IF (або ЯКЩО).` };
+          }
+          if (Math.abs(e2 - 3600) > 1 || Math.abs(e3 - 0) > 1 || Math.abs(e4 - 4000) > 1 || Math.abs(e5 - 0) > 1 || Math.abs(e6 - 3000) > 1) {
+            return { ok: false, msg: `Перевірте умову C2>B2 та протягніть формулу до E6. Премію отримують Мельник (3600), Бондар (4000) та Лисенко (3000).` };
+          }
+          return { ok: true, msg: `Правильно! Функція IF коректно визначила премії за виконанням плану.` };
+        }
+      },
+      {
+        id: `c9_3`,
+        grade: 9,
+        diff: `high`,
+        title: `9.3 Модель руху та графік S(t)`,
+        desc: `Фізичне моделювання: тіло рухається з початковою швидкістю v0 = 4 м/с (D2) і прискоренням a = 2 м/с² (E2). Заповніть у B3 формулу шляху S = $D$2*A3 + ($E$2*A3^2)/2 і протягніть її до B8. Побудуйте графік.`,
+        hint: `У клітинці B3 введіть =$D$2*A3+($E$2*A3^2)/2 та протягніть маркер вниз до B8. Подивіться на параболічний графік праворуч!`,
+        chart: { type: `line`, title: `Залежність шляху S(t) при прискоренні`, labels: `A3:A8`, values: `B3:B8` },
+        condFmt: `none`,
+        namedCells: { D2: `v0`, E2: `a` },
+        cells: {
+          A1: { v: `Модель рівноприскореного руху`, bold: true },
+          C2: { v: `Параметри:`, bold: true }, D2: { v: `4`, bold: true }, E2: { v: `2`, bold: true },
+          A2: { v: `Час t, с`, bold: true, hdr: true }, B2: { v: `Шлях S, м`, bold: true, hdr: true },
+          A3: { v: `0` }, B3: { v: `` },
+          A4: { v: `1` }, B4: { v: `` },
+          A5: { v: `2` }, B5: { v: `` },
+          A6: { v: `3` }, B6: { v: `` },
+          A7: { v: `4` }, B7: { v: `` },
+          A8: { v: `5` }, B8: { v: `` }
+        },
+        verify: function(evalFn) {
+          const b3 = evalFn(`B3`).num, b6 = evalFn(`B6`).num, b8 = evalFn(`B8`).num;
+          const f3 = getRaw(`B3`);
+          if (!f3.startsWith(`=`)) return { ok: false, msg: `У B3 введіть формулу =$D$2*A3+($E$2*A3^2)/2.` };
+          if (Math.abs(b3 - 0) > 0.01 || Math.abs(b6 - 21) > 0.01 || Math.abs(b8 - 45) > 0.01) {
+            return { ok: false, msg: `Перевірте формулу та протягніть її до B8. При t=3 с шлях S=21 м, при t=5 с — 45 м.` };
+          }
+          return { ok: true, msg: `Відмінно! Фізична модель працює; змініть D2 або E2, щоб побачити новий графік руху.` };
+        }
+      }
+    ];
+
+    /* ============================================================
+       3. QUIZZES FOR GRADES 7, 8, 9
+       ============================================================ */
+    const QUIZZES_BY_GRADE = {
+      7: [
+        {
+          id: `q7_1`, diff: `basic`, type: `mc`,
+          q: `Як правильно записується адреса прямокутного діапазону клітинок від B2 до D6?`,
+          options: [`B2-D6`, `B2:D6`, `B2;D6`, `B2..D6`],
+          answer: 1,
+          explain: `Діапазон клітинок у Google Таблицях та Excel позначається через двокрапку (:), наприклад B2:D6.`
+        },
+        {
+          id: `q7_2`, diff: `basic`, type: `mc`,
+          q: `З якого символу завжди починається введення формули в електронній таблиці?`,
+          options: [`+`, `:`, `=`, `#`],
+          answer: 2,
+          explain: `Будь-яка формула в Excel та Google Таблицях починається зі знака рівності (=).`
+        },
+        {
+          id: `q7_3`, diff: `basic`, type: `mc`,
+          q: `Як за замовчуванням вирівнюються числові дані в клітинках електронної таблиці?`,
+          options: [`За лівим краєм`, `По центру`, `За правим краєм`, `За шириною`],
+          answer: 2,
+          explain: `Числа та дати вирівнюються за правим краєм клітинки, а текст — за лівим.`
+        },
+        {
+          id: `q7_4`, diff: `medium`, type: `input`,
+          q: `У клітинку D2 введено формулу =B2*C2. Якою стане ця формула після копіювання маркером заповнення у клітинку D5?`,
+          placeholder: `Введіть формулу, напр. =...`,
+          accept: [`=B5*C5`, `=C5*B5`],
+          explain: `Оскільки посилання відносні, при зміщенні на 3 рядки вниз номери рядків збільшаться на 3: =B5*C5.`
+        },
+        {
+          id: `q7_5`, diff: `medium`, type: `mc`,
+          q: `Для чого призначене умовне форматування?`,
+          options: [
+            `Для видалення рядків, що не відповідають умові`,
+            `Для автоматичної зміни вигляду клітинок залежно від їх значень`,
+            `Для шифрування таблиці паролем`,
+            `Для об’єднання кількох аркушів в один`
+          ],
+          answer: 1,
+          explain: `Умовне форматування автоматично виділяє кольором чи піктограмою клітинки, що відповідають заданій умові.`
+        },
+        {
+          id: `q7_6`, diff: `high`, type: `mc`,
+          q: `Що відбудеться, якщо виділити клітинки A1 (зі значенням 5) і A2 (зі значенням 10) та протягнути маркер заповнення до A4?`,
+          options: [
+            `У A3 і A4 з’явиться число 10`,
+            `У A3 буде 15, а в A4 — 20`,
+            `У A3 буде 5, а в A4 — 10`,
+            `З’явиться помилка #ЗНАЧ!`
+          ],
+          answer: 1,
+          explain: `Автозаповнення визначає крок прогресії (10 - 5 = 5) і продовжує послідовність: 15, 20.`
+        }
+      ],
+      8: [
+        {
+          id: `q8_1`, diff: `basic`, type: `mc`,
+          q: `Яка статистична функція знаходить середнє арифметичне чисел у діапазоні B2:B10?`,
+          options: [`SUM(B2:B10)`, `COUNT(B2:B10)`, `AVERAGE(B2:B10)`, `MAX(B2:B10)`],
+          answer: 2,
+          explain: `Середнє арифметичне обчислює функція AVERAGE (в україномовному Excel — СРЗНАЧ).`
+        },
+        {
+          id: `q8_2`, diff: `basic`, type: `mc`,
+          q: `Для якої максимальної кількості рядів числових даних доцільно створювати секторну діаграму?`,
+          options: [`Для одного ряду`, `Для трьох рядів`, `Не менше п’яти`, `Для будь-якої кількості`],
+          answer: 0,
+          explain: `Секторна діаграма відображає частки цілого і будується лише для одного ряду даних.`
+        },
+        {
+          id: `q8_3`, diff: `medium`, type: `mc`,
+          q: `Що означає властивість «динамічність діаграм» у табличному процесорі?`,
+          options: [
+            `Діаграма автоматично обертається на екрані`,
+            `При зміні даних у таблиці діаграма автоматично оновлюється`,
+            `Діаграму не можна редагувати після створення`,
+            `Діаграма завжди будується на окремому аркуші`
+          ],
+          answer: 1,
+          explain: `Діаграма зв’язана з даними таблиці: будь-яка зміна числа в клітинках миттєво відображається на діаграмі.`
+        },
+        {
+          id: `q8_4`, diff: `medium`, type: `mc`,
+          q: `Що відбувається з рядками, які не відповідають умовам фільтрації?`,
+          options: [
+            `Вони остаточно видаляються`,
+            `Вони переміщуються на інший аркуш`,
+            `Вони тимчасово приховуються до скасування фільтра`,
+            `Вони зафарбовуються червоним кольором`
+          ],
+          answer: 2,
+          explain: `Фільтрування лише тимчасово приховує рядки, що не задовольняють умову.`
+        },
+        {
+          id: `q8_5`, diff: `medium`, type: `input`,
+          q: `Запишіть формулу, яка знайде найбільше значення в діапазоні C2:C15 (використайте англійську назву функції).`,
+          placeholder: `Наприклад: =...`,
+          accept: [`=MAX(C2:C15)`],
+          explain: `Максимальне значення в діапазоні C2:C15 обчислюється формулою =MAX(C2:C15).`
+        },
+        {
+          id: `q8_6`, diff: `high`, type: `mc`,
+          q: `Який об’єкт діаграми пояснює відповідність кольорів або візерунків певним рядам даних?`,
+          options: [`Область побудови`, `Легенда`, `Горизонтальна вісь`, `Заголовок`],
+          answer: 1,
+          explain: `Легенда містить умовні позначення рядів даних, показаних на діаграмі.`
+        }
+      ],
+      9: [
+        {
+          id: `q9_1`, diff: `basic`, type: `mc`,
+          q: `Яким є посилання $A$1 у формулах електронних таблиць?`,
+          options: [`Відносним`, `Абсолютним`, `Мішаним`, `Логічним`],
+          answer: 1,
+          explain: `Символ $ перед стовпцем і перед рядком ($A$1) робить посилання абсолютним — воно не змінюється при копіюванні.`
+        },
+        {
+          id: `q9_2`, diff: `basic`, type: `mc`,
+          q: `Яка клавіша використовується для швидкої циклічної зміни виду посилання (відносне → абсолютне → мішане) під час редагування формули?`,
+          options: [`F1`, `F2`, `F4`, `F5`],
+          answer: 2,
+          explain: `Натискання клавіші F4 перемикає посилання у послідовності: C8 → $C$8 → C$8 → $C8.`
+        },
+        {
+          id: `q9_3`, diff: `medium`, type: `input`,
+          q: `У клітинці C4 введено формулу =B4*$C$2. Запишіть, якою стане ця формула після копіювання у клітинку D5.`,
+          placeholder: `=...?`,
+          accept: [`=C5*$C$2`, `=$C$2*C5`],
+          explain: `Відносне посилання B4 при зсуві праворуч (на 1 стовпець) і вниз (на 1 рядок) зміниться на C5, а абсолютне $C$2 залишиться незмінним: =C5*$C$2.`
+        },
+        {
+          id: `q9_4`, diff: `medium`, type: `mc`,
+          q: `Який результат поверне формула =IF(AND(5>3; 10<8); "Так"; "Ні")?`,
+          options: [`Так`, `Ні`, `TRUE`, `#ЗНАЧ!`],
+          answer: 1,
+          explain: `5>3 — істина, 10<8 — хибність. Функція AND дає FALSE, тому IF повертає третій аргумент — "Ні".`
+        },
+        {
+          id: `q9_5`, diff: `medium`, type: `mc`,
+          q: `Чим умовне форматування (гістограми, кольорові шкали, піктограми) принципово відрізняється від фільтрування?`,
+          options: [
+            `Воно не приховує жодних клітинок, а лише візуально виділяє дані`,
+            `Воно працює тільки для текстових значень`,
+            `Воно сортує таблицю за зростанням`,
+            `Воно змінює формули у клітинках`
+          ],
+          answer: 0,
+          explain: `На відміну від фільтрування, умовне форматування залишає всі рядки видимими, акцентуючи значення оформленням.`
+        },
+        {
+          id: `q9_6`, diff: `high`, type: `mc`,
+          q: `Який тип діаграми доцільно обрати для побудови графіка математичної функції y = x² - 4 чи фізичної залежності S(t)?`,
+          options: [`Секторну`, `Точкову (або графік з числовими осями)`, `Біржову`, `Кільцеву`],
+          answer: 1,
+          explain: `Точкова діаграма правильно відображає залежність між двома числовими величинами (x та y).`
+        }
+      ]
+    };
+
+    /* ============================================================
+       4. APPLICATION STATE & SHIM PERSISTENCE
+       ============================================================ */
+    const ROWS = 10;
+    const COLS = 7; // A..G
+    const COL_NAMES = [`A`, `B`, `C`, `D`, `E`, `F`, `G`];
+
+    let state = {
+      grade: 7,
+      difficulty: `all`,
+      platform: `sheets`,
+      activeTopicIdx: 0,
+      completedTopics: [],
+      completedCases: [],
+      quizAnswers: {},   // { qId: { selected/input, correct: bool } }
+      quizChecked: {},   // { qId: bool }
+      quizIndex: 0,
+      activeCaseId: `c7_1`,
+      condFmt: `none`,
+      condThreshold: 8,
+      activeFilter: null,
+      gridCells: {},     // { "A1": { v, bold, align, fmt, hdr } }
+      namedCells: {},    // { "C2": "відсоток" }
+      selectedCell: `D2`,
+      editingCell: null,
+      profile: {
+        name: ``,
+        className: ``,
+        email: ``,
+        comment: ``
+      }
+    };
+
+    let labState = {
+      selectedMiniCell: `B2`,
+      relCopyCount: 1,
+      absLockCol: true,
+      absLockRow: true,
+      logicA: 120,
+      logicB: 100,
+      modelV0: 4,
+      modelA: 2,
+      selectedChartPart: `plot`
+    };
+
+    let liveChartInstance = null;
+    let dragFillActive = false;
+
+    function getRaw(addr) {
+      const c = state.gridCells[addr];
+      return c && c.v !== undefined ? String(c.v) : ``;
+    }
+
+    function addrToRC(addr) {
+      const m = /^(\$?)([A-G])(\$?)([1-9][0-9]?)$/i.exec(addr.trim());
+      if (!m) return null;
+      const col = COL_NAMES.indexOf(m[2].toUpperCase());
+      const row = parseInt(m[4], 10) - 1;
+      if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return null;
+      return { col, row, lockCol: m[1] === `$`, lockRow: m[3] === `$` };
+    }
+
+    function rcToAddr(col, row, lockCol, lockRow) {
+      if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return null;
+      return `${lockCol ? `$` : ``}${COL_NAMES[col]}${lockRow ? `$` : ``}${row + 1}`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            grade: state.grade,
+            difficulty: state.difficulty,
+            platform: state.platform,
+            activeTopicIdx: state.activeTopicIdx,
+            completedTopics: state.completedTopics,
+            completedCases: state.completedCases,
+            quizAnswers: state.quizAnswers,
+            quizChecked: state.quizChecked,
+            quizIndex: state.quizIndex,
+            activeCaseId: state.activeCaseId,
+            condFmt: state.condFmt,
+            gridCells: state.gridCells,
+            namedCells: state.namedCells,
+            profile: state.profile
+          });
+        } catch (e) {
+          // Graceful fallback if host rejects transient write
+        }
+      }
+    }
+
+    /* ============================================================
+       5. SAFE FORMULA ENGINE (NO eval / Function)
+       ============================================================ */
+    function resolveCellAlias(token) {
+      const lower = token.toLowerCase();
+      for (const [addr, alias] of Object.entries(state.namedCells)) {
+        if (alias.toLowerCase() === lower) return addr;
+      }
+      return null;
+    }
+
+    function expandRange(rangeStr) {
+      if (!rangeStr || typeof rangeStr !== `string`) return [];
+      const parts = rangeStr.split(`:`);
+      if (parts.length !== 2) return [];
+      const p1 = addrToRC(parts[0]);
+      const p2 = addrToRC(parts[1]);
+      if (!p1 || !p2) return [];
+      const rMin = Math.min(p1.row, p2.row), rMax = Math.max(p1.row, p2.row);
+      const cMin = Math.min(p1.col, p2.col), cMax = Math.max(p1.col, p2.col);
+      const list = [];
+      for (let r = rMin; r <= rMax; r++) {
+        for (let c = cMin; c <= cMax; c++) {
+          list.push(rcToAddr(c, r, false, false));
+        }
+      }
+      return list;
+    }
+
+    function evaluateCell(addr, visited) {
+      const cleanAddr = addr.replace(/\$/g, ``).toUpperCase();
+      if (!visited) visited = new Set();
+      if (visited.has(cleanAddr)) return { err: `#ЦИКЛ!`, display: `#ЦИКЛ!`, num: NaN, isNum: false };
+
+      const raw = getRaw(cleanAddr);
+      if (raw === ``) return { display: ``, num: 0, isNum: false, isEmpty: true };
+      if (!raw.startsWith(`=`)) {
+        const cleaned = raw.replace(/\s+/g, ``).replace(`,`, `.`);
+        if (cleaned !== `` && !isNaN(Number(cleaned))) {
+          const n = Number(cleaned);
+          return { display: formatCellNum(n, state.gridCells[cleanAddr]), num: n, isNum: true };
+        }
+        return { display: raw, num: NaN, isNum: false };
+      }
+
+      const nextVisited = new Set(visited);
+      nextVisited.add(cleanAddr);
+      const expr = raw.slice(1).trim();
+      const res = evaluateExpression(expr, nextVisited);
+      if (res.err) return { err: res.err, display: res.err, num: NaN, isNum: false };
+      if (typeof res.val === `boolean`) {
+        return { display: res.val ? `TRUE` : `FALSE`, num: res.val ? 1 : 0, isNum: false, isBool: true };
+      }
+      if (typeof res.val === `number`) {
+        if (!isFinite(res.val)) return { err: `#ДИВ/0!`, display: `#ДИВ/0!`, num: NaN, isNum: false };
+        return { display: formatCellNum(res.val, state.gridCells[cleanAddr]), num: res.val, isNum: true };
+      }
+      return { display: String(res.val), num: NaN, isNum: false };
+    }
+
+    function formatCellNum(num, cellObj) {
+      const fmt = cellObj && cellObj.fmt ? cellObj.fmt : `auto`;
+      if (fmt === `pct`) return `${(num * 100).toFixed(1).replace(/\.0$/, ``)}%`;
+      if (fmt === `uah`) return `${num.toFixed(2)} ₴`;
+      if (fmt === `num2`) return num.toFixed(2);
+      if (Number.isInteger(num)) return String(num);
+      return String(Math.round(num * 10000) / 10000);
+    }
+
+    function tokenizeFormula(expr) {
+      const tokens = [];
+      let i = 0;
+      while (i < expr.length) {
+        const ch = expr[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (ch === `"` || ch === `'`) {
+          const quote = ch;
+          let s = ``;
+          i++;
+          while (i < expr.length && expr[i] !== quote) {
+            s += expr[i++];
+          }
+          i++;
+          tokens.push({ type: `str`, val: s });
+          continue;
+        }
+        if (/[0-9]/.test(ch) || (ch === `.` && /[0-9]/.test(expr[i + 1] || ``))) {
+          let numStr = ``;
+          while (i < expr.length && /[0-9.]/.test(expr[i])) numStr += expr[i++];
+          tokens.push({ type: `num`, val: parseFloat(numStr) });
+          continue;
+        }
+        if (ch === `<` || ch === `>` || ch === `=` || ch === `!`) {
+          let op = ch;
+          const next = expr[i + 1] || ``;
+          if ((ch === `<` && (next === `=` || next === `>`)) || (ch === `>` && next === `=`) || (ch === `!` && next === `=`)) {
+            op += next;
+            i += 2;
+          } else {
+            i++;
+          }
+          tokens.push({ type: `op`, val: op });
+          continue;
+        }
+        if (`+-*/^(),;`.includes(ch)) {
+          tokens.push({ type: `punct`, val: ch });
+          i++;
+          continue;
+        }
+        if (/[A-Za-zА-Яа-яІіЇїЄєҐґ_$]/.test(ch)) {
+          let id = ``;
+          while (i < expr.length && /[A-Za-zА-Яа-яІіЇїЄєҐґ0-9_$:]/.test(expr[i])) {
+            id += expr[i++];
+          }
+          tokens.push({ type: `id`, val: id });
+          continue;
+        }
+        return { err: `#ЗНАЧ!` };
+      }
+      return tokens;
+    }
+
+    function evaluateExpression(expr, visited) {
+      const tokens = tokenizeFormula(expr);
+      if (tokens.err) return { err: tokens.err };
+      let pos = 0;
+      function peek() { return tokens[pos] || null; }
+      function consume() { return tokens[pos++]; }
+
+      function parseComparison() {
+        let left = parseAddSub();
+        if (left.err) return left;
+        while (peek() && peek().type === `op`) {
+          const op = consume().val;
+          const right = parseAddSub();
+          if (right.err) return right;
+          const a = left.val, b = right.val;
+          let res = false;
+          if (op === `=`) res = a == b;
+          else if (op === `<>` || op === `!=`) res = a != b;
+          else if (op === `>`) res = a > b;
+          else if (op === `<`) res = a < b;
+          else if (op === `>=`) res = a >= b;
+          else if (op === `<=`) res = a <= b;
+          left = { val: res };
+        }
+        return left;
+      }
+
+      function parseAddSub() {
+        let left = parseMulDiv();
+        if (left.err) return left;
+        while (peek() && peek().type === `punct` && (peek().val === `+` || peek().val === `-`)) {
+          const op = consume().val;
+          const right = parseMulDiv();
+          if (right.err) return right;
+          const a = Number(left.val), b = Number(right.val);
+          if (isNaN(a) || isNaN(b)) return { err: `#ЗНАЧ!` };
+          left = { val: op === `+` ? a + b : a - b };
+        }
+        return left;
+      }
+
+      function parseMulDiv() {
+        let left = parsePower();
+        if (left.err) return left;
+        while (peek() && peek().type === `punct` && (peek().val === `*` || peek().val === `/`)) {
+          const op = consume().val;
+          const right = parsePower();
+          if (right.err) return right;
+          const a = Number(left.val), b = Number(right.val);
+          if (isNaN(a) || isNaN(b)) return { err: `#ЗНАЧ!` };
+          if (op === `/` && b === 0) return { err: `#ДИВ/0!` };
+          left = { val: op === `*` ? a * b : a / b };
+        }
+        return left;
+      }
+
+      function parsePower() {
+        let left = parseUnary();
+        if (left.err) return left;
+        if (peek() && peek().type === `punct` && peek().val === `^`) {
+          consume();
+          const right = parsePower();
+          if (right.err) return right;
+          left = { val: Math.pow(Number(left.val), Number(right.val)) };
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        if (peek() && peek().type === `punct` && (peek().val === `-` || peek().val === `+`)) {
+          const op = consume().val;
+          const sub = parseUnary();
+          if (sub.err) return sub;
+          return { val: op === `-` ? -Number(sub.val) : Number(sub.val) };
+        }
+        return parsePrimary();
+      }
+
+      function parsePrimary() {
+        const tok = peek();
+        if (!tok) return { err: `#ЗНАЧ!` };
+        if (tok.type === `num` || tok.type === `str`) {
+          consume();
+          return { val: tok.val };
+        }
+        if (tok.type === `punct` && tok.val === `(`) {
+          consume();
+          const inner = parseComparison();
+          if (inner.err) return inner;
+          if (!peek() || peek().val !== `)`) return { err: `#ЗНАЧ!` };
+          consume();
+          return inner;
+        }
+        if (tok.type === `id`) {
+          consume();
+          const name = tok.val;
+          const upper = name.toUpperCase();
+          if (upper === `TRUE` || upper === `ІСТИНА`) return { val: true };
+          if (upper === `FALSE` || upper === `ХИБНІСТЬ`) return { val: false };
+
+          // Function call
+          if (peek() && peek().type === `punct` && peek().val === `(`) {
+            consume();
+            const args = [];
+            if (peek() && !(peek().type === `punct` && peek().val === `)`)) {
+              while (true) {
+                // Check if argument is a range like A1:B5
+                const nextT = peek();
+                if (nextT && nextT.type === `id` && nextT.val.includes(`:`)) {
+                  const rTok = consume();
+                  args.push({ isRange: true, addrs: expandRange(rTok.val) });
+                } else {
+                  const argVal = parseComparison();
+                  if (argVal.err) return argVal;
+                  args.push({ isRange: false, val: argVal.val });
+                }
+                if (peek() && peek().type === `punct` && (peek().val === `;` || peek().val === `,`)) {
+                  consume();
+                } else {
+                  break;
+                }
+              }
+            }
+            if (!peek() || peek().val !== `)`) return { err: `#ЗНАЧ!` };
+            consume();
+            return callSheetFunction(upper, args, visited);
+          }
+
+          // Cell reference or Named cell
+          const aliasAddr = resolveCellAlias(name);
+          const targetAddr = aliasAddr || name;
+          if (addrToRC(targetAddr)) {
+            const ev = evaluateCell(targetAddr, visited);
+            if (ev.err) return { err: ev.err };
+            if (ev.isEmpty) return { val: 0 };
+            if (ev.isBool) return { val: ev.num === 1 };
+            return { val: ev.isNum ? ev.num : ev.display };
+          }
+          return { err: `#ІМ'Я?` };
+        }
+        return { err: `#ЗНАЧ!` };
+      }
+
+      const result = parseComparison();
+      if (result.err) return result;
+      if (pos < tokens.length) return { err: `#ЗНАЧ!` };
+      return result;
+    }
+
+    function collectNumbersFromArgs(args, visited) {
+      const nums = [];
+      for (const a of args) {
+        if (a.isRange) {
+          for (const addr of a.addrs) {
+            const ev = evaluateCell(addr, visited);
+            if (ev.err) return { err: ev.err };
+            if (ev.isNum) nums.push(ev.num);
+          }
+        } else if (typeof a.val === `number` && !isNaN(a.val)) {
+          nums.push(a.val);
+        }
+      }
+      return { nums };
+    }
+
+    function callSheetFunction(fn, args, visited) {
+      if ([`SUM`, `СУМ`, `СУММ`].includes(fn)) {
+        const res = collectNumbersFromArgs(args, visited);
+        if (res.err) return res;
+        return { val: res.nums.reduce((s, x) => s + x, 0) };
+      }
+      if ([`AVERAGE`, `СРЗНАЧ`, `СЕРЕДНЄ`].includes(fn)) {
+        const res = collectNumbersFromArgs(args, visited);
+        if (res.err) return res;
+        if (res.nums.length === 0) return { err: `#ДИВ/0!` };
+        return { val: res.nums.reduce((s, x) => s + x, 0) / res.nums.length };
+      }
+      if ([`MIN`, `МІН`].includes(fn)) {
+        const res = collectNumbersFromArgs(args, visited);
+        if (res.err) return res;
+        if (res.nums.length === 0) return { val: 0 };
+        return { val: Math.min(...res.nums) };
+      }
+      if ([`MAX`, `МАКС`].includes(fn)) {
+        const res = collectNumbersFromArgs(args, visited);
+        if (res.err) return res;
+        if (res.nums.length === 0) return { val: 0 };
+        return { val: Math.max(...res.nums) };
+      }
+      if ([`COUNT`, `КІЛЬКІСТЬ`, `СЧЕТ`].includes(fn)) {
+        const res = collectNumbersFromArgs(args, visited);
+        if (res.err) return res;
+        return { val: res.nums.length };
+      }
+      if ([`IF`, `ЯКЩО`, `ЕСЛИ`].includes(fn)) {
+        if (args.length < 2) return { err: `#ЗНАЧ!` };
+        const cond = Boolean(args[0].val);
+        if (cond) return { val: args[1].val };
+        return { val: args[2] !== undefined ? args[2].val : false };
+      }
+      if ([`AND`, `І`, `И`].includes(fn)) {
+        return { val: args.every(a => Boolean(a.val)) };
+      }
+      if ([`OR`, `АБО`, `ИЛИ`].includes(fn)) {
+        return { val: args.some(a => Boolean(a.val)) };
+      }
+      if ([`NOT`, `НЕ`].includes(fn)) {
+        return { val: !Boolean(args[0] && args[0].val) };
+      }
+      if ([`ROUND`, `ОКРУГЛ`].includes(fn)) {
+        const n = Number(args[0] && args[0].val);
+        const d = args[1] ? Number(args[1].val) : 0;
+        const f = Math.pow(10, d);
+        return { val: Math.round(n * f) / f };
+      }
+      if (fn === `ABS`) return { val: Math.abs(Number(args[0] && args[0].val)) };
+      if (fn === `SQRT`) {
+        const n = Number(args[0] && args[0].val);
+        return n < 0 ? { err: `#ЧИСЛО!` } : { val: Math.sqrt(n) };
+      }
+      return { err: `#ІМ'Я?` };
+    }
+
+    function shiftFormulaRefs(formula, dCol, dRow) {
+      if (!formula.startsWith(`=`)) return formula;
+      return `=` + formula.slice(1).replace(/(\$?)([A-G])(\$?)([1-9][0-9]?)/gi, function(match, lc, colStr, lr, rowStr) {
+        const lockC = lc === `$`, lockR = lr === `$`;
+        const colIdx = COL_NAMES.indexOf(colStr.toUpperCase());
+        const rowIdx = parseInt(rowStr, 10) - 1;
+        const newC = lockC ? colIdx : colIdx + dCol;
+        const newR = lockR ? rowIdx : rowIdx + dRow;
+        if (newC < 0 || newC >= COLS || newR < 0 || newR >= ROWS) return `#ПОСИЛ!`;
+        return `${lockC ? `$` : ``}${COL_NAMES[newC]}${lockR ? `$` : ``}${newR + 1}`;
+      });
+    }
+
+    /* ============================================================
+       6. HEADER CONTROLS & PROGRESS
+       ============================================================ */
+    function selectGrade(grade) {
+      state.grade = grade;
+      state.activeTopicIdx = 0;
+      state.quizIndex = 0;
+      const cases = PRACTICAL_CASES.filter(c => c.grade === grade);
+      if (cases.length && !cases.some(c => c.id === state.activeCaseId)) {
+        loadCase(cases[0].id, false);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function selectDifficulty(diff) {
+      state.difficulty = diff;
+      renderTopicsNav();
+      renderCaseStrip();
+      persistState();
+    }
+
+    function selectPlatform(plat) {
+      state.platform = plat;
+      const sBtn = document.getElementById(`plat-sheets`);
+      const eBtn = document.getElementById(`plat-excel`);
+      if (sBtn) sBtn.classList.toggle(`is-active`, plat === `sheets`);
+      if (eBtn) eBtn.classList.toggle(`is-active`, plat === `excel`);
+      const hint = document.getElementById(`platform-ribbon-hint`);
+      if (hint) {
+        hint.textContent = plat === `sheets`
+          ? `Google Таблиці: Формат → Умовне форматування • Дані → Створити фільтр`
+          : `MS Excel: Основне → Умовне форматування • Дані → Фільтр`;
+      }
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Підтвердити скидання?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="15" height="15"></i> Скинути прогрес`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="15" height="15"></i> Скинути прогрес`;
+      state.completedTopics = [];
+      state.completedCases = [];
+      state.quizAnswers = {};
+      state.quizChecked = {};
+      loadCase(PRACTICAL_CASES.find(c => c.grade === state.grade).id, false);
+      renderAll();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      const totalTopics = TOPICS_BY_GRADE[7].length + TOPICS_BY_GRADE[8].length + TOPICS_BY_GRADE[9].length;
+      const totalCases = PRACTICAL_CASES.length;
+      const totalQuiz = QUIZZES_BY_GRADE[7].length + QUIZZES_BY_GRADE[8].length + QUIZZES_BY_GRADE[9].length;
+
+      const doneTopics = state.completedTopics.length;
+      const doneCases = state.completedCases.length;
+      const doneQuiz = Object.values(state.quizAnswers).filter(a => a && a.correct).length;
+
+      const total = totalTopics + totalCases + totalQuiz;
+      const pct = Math.round(((doneTopics + doneCases + doneQuiz) / total) * 100);
+
+      const pctEl = document.getElementById(`progress-pct`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const sumEl = document.getElementById(`progress-summary`);
+      const kpiCases = document.getElementById(`kpi-cases`);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (sumEl) sumEl.textContent = `Теми: ${doneTopics}/${totalTopics} • Кейси: ${doneCases}/${totalCases} • Тести: ${doneQuiz}/${totalQuiz}`;
+      if (kpiCases) kpiCases.textContent = `${doneCases}/${totalCases}`;
+    }
+
+    /* ============================================================
+       7. SECTION 1: THEORY & INTERACTIVE VISUALIZERS
+       ============================================================ */
+    function renderTopicsNav() {
+      const topics = TOPICS_BY_GRADE[state.grade];
+      const nav = document.getElementById(`topic-nav`);
+      if (!nav) return;
+
+      nav.innerHTML = topics.map((t, idx) => {
+        const done = state.completedTopics.includes(t.id);
+        const matchDiff = state.difficulty === `all` || state.difficulty === t.diff;
+        return `
+          <button type="button" class="side-nav-item ${idx === state.activeTopicIdx ? `is-active` : ``}" style="${matchDiff ? `` : `opacity:0.55;`}" onclick="selectTopic(${idx})">
+            <div class="side-nav-meta">
+              <span class="label-mono">Тема ${idx + 1}</span>
+              <span class="tag ${done ? `tag-ok` : ``}">${done ? `Вивчено` : t.diffLabel}</span>
+            </div>
+            <strong style="font-size: 0.9375rem;">${t.title}</strong>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectTopic(idx) {
+      state.activeTopicIdx = idx;
+      renderTopicsNav();
+      renderTopicBody();
+      persistState();
+    }
+
+    function toggleTopicComplete() {
+      const topics = TOPICS_BY_GRADE[state.grade];
+      const t = topics[state.activeTopicIdx];
+      if (!t) return;
+      const i = state.completedTopics.indexOf(t.id);
+      if (i >= 0) state.completedTopics.splice(i, 1);
+      else state.completedTopics.push(t.id);
+      renderTopicsNav();
+      renderTopicBody();
+      updateProgressUI();
+      updateExportPreview();
+      persistState();
+    }
+
+    function openTopicCaseInTrainer() {
+      const t = TOPICS_BY_GRADE[state.grade][state.activeTopicIdx];
+      if (!t) return;
+      loadCase(t.caseId, true);
+      const sec = document.getElementById(`trainer-section`);
+      if (sec) sec.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function renderTopicBody() {
+      const t = TOPICS_BY_GRADE[state.grade][state.activeTopicIdx];
+      if (!t) return;
+      const kicker = document.getElementById(`theory-grade-kicker`);
+      const title = document.getElementById(`topic-title`);
+      const diffTag = document.getElementById(`topic-diff-tag`);
+      const prose = document.getElementById(`topic-prose`);
+      const cmp = document.getElementById(`topic-compare-body`);
+      const markBtn = document.getElementById(`btn-mark-topic`);
+
+      if (kicker) kicker.textContent = `Розділ 1 • ${state.grade} клас`;
+      if (title) title.textContent = t.title;
+      if (diffTag) diffTag.textContent = t.diffLabel;
+      if (prose) prose.innerHTML = t.prose;
+      if (cmp) {
+        cmp.innerHTML = t.compare.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join(``);
+      }
+      if (markBtn) {
+        const done = state.completedTopics.includes(t.id);
+        markBtn.textContent = done ? `✓ Тему вивчено` : `Позначити тему вивченою`;
+      }
+      renderConceptLab(t.labType);
+    }
+
+    function renderConceptLab(labType) {
+      const title = document.getElementById(`lab-title`);
+      const body = document.getElementById(`lab-body`);
+      if (!body || !title) return;
+
+      if (labType === `addressing7`) {
+        title.textContent = `Інтерактивний інспектор клітинок (клікніть будь-яку клітинку)`;
+        const samples = {
+          A1: { val: `Товар`, type: `Текст (заголовок)`, align: `Ліворуч`, raw: `Товар` },
+          B1: { val: `Ціна`, type: `Текст (заголовок)`, align: `Ліворуч`, raw: `Ціна` },
+          C1: { val: `Сума`, type: `Текст (заголовок)`, align: `Ліворуч`, raw: `Сума` },
+          A2: { val: `Олівець`, type: `Текст`, align: `Ліворуч`, raw: `Олівець` },
+          B2: { val: `14`, type: `Число`, align: `Праворуч`, raw: `14` },
+          C2: { val: `28`, type: `Формула`, align: `Праворуч`, raw: `=B2*2` }
+        };
+        const sel = samples[labState.selectedMiniCell] ? labState.selectedMiniCell : `B2`;
+        const info = samples[sel];
+        body.innerHTML = `
+          <table class="mini-grid">
+            <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+            <tr><th>1</th>
+              <td class="is-clickable ${sel===`A1`?`is-selected`:``}" onclick="setMiniCell('A1')">Товар</td>
+              <td class="is-clickable ${sel===`B1`?`is-selected`:``}" onclick="setMiniCell('B1')">Ціна</td>
+              <td class="is-clickable ${sel===`C1`?`is-selected`:``}" onclick="setMiniCell('C1')">Сума</td>
+            </tr>
+            <tr><th>2</th>
+              <td class="is-clickable ${sel===`A2`?`is-selected`:``}" style="text-align:left;" onclick="setMiniCell('A2')">Олівець</td>
+              <td class="is-clickable ${sel===`B2`?`is-selected`:``}" style="text-align:right;" onclick="setMiniCell('B2')">14</td>
+              <td class="is-clickable ${sel===`C2`?`is-selected`:``}" style="text-align:right;" onclick="setMiniCell('C2')">28</td>
+            </tr>
+          </table>
+          <div class="notice" style="margin-top: var(--space-sm);">
+            <span>Адреса: <strong class="mono-code">${sel}</strong> • Вміст: <strong class="mono-code">${info.raw}</strong> • Тип даних: <strong>${info.type}</strong> • Вирівнювання: <strong>${info.align}</strong></span>
+          </div>
+        `;
+      } else if (labType === `relshift7`) {
+        title.textContent = `Візуалізатор копіювання формули з відносними посиланнями`;
+        const rows = [2, 3, 4, 5];
+        body.innerHTML = `
+          <div class="btn-row" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-compact" onclick="stepRelCopy(-1)">← Зменшити</button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="stepRelCopy(1)">Протягнути маркер вниз (+1 рядок)</button>
+            <span class="label-mono">Скопійовано рядків: ${labState.relCopyCount}</span>
+          </div>
+          <table class="mini-grid">
+            <tr><th></th><th>A (Товар)</th><th>B (Ціна)</th><th>C (К-сть)</th><th>D (Вартість)</th></tr>
+            ${rows.map((r, i) => {
+              const active = i < labState.relCopyCount;
+              return `<tr>
+                <th>${r}</th>
+                <td>Позиція ${i + 1}</td>
+                <td class="${active ? `is-ref-a` : ``}" style="text-align:right;">${(i + 2) * 10}</td>
+                <td class="${active ? `is-ref-b` : ``}" style="text-align:right;">${i + 2}</td>
+                <td style="text-align:right;">${active ? `<span class="mono-code">=B${r}*C${r}</span> → <strong>${(i+2)*10*(i+2)}</strong>` : `—`}</td>
+              </tr>`;
+            }).join(``)}
+          </table>
+        `;
+      } else if (labType === `condfmt7`) {
+        title.textContent = `Демонстрація умовного форматування`;
+        body.innerHTML = `
+          <p class="helper-text">Червоним виділяються бали &lt; 7, зеленим — бали ≥ 9.</p>
+          <table class="mini-grid" style="margin-top: var(--space-xs);">
+            <tr><th>Учасник</th><th>1 суддя</th><th>2 суддя</th><th>3 суддя</th></tr>
+            <tr><td>Дерев’янко Павло</td><td style="background:var(--positive-container);text-align:right;">10</td><td style="background:var(--positive-container);text-align:right;">9</td><td style="background:var(--positive-container);text-align:right;">10</td></tr>
+            <tr><td>Мороз Дарина</td><td style="background:var(--error-container);text-align:right;">6</td><td style="text-align:right;">7</td><td style="background:var(--error-container);text-align:right;">6</td></tr>
+          </table>
+        `;
+      } else if (labType === `stats8`) {
+        title.textContent = `Миттєвий результат статистичних функцій на діапазоні [8, 12, 9, 11]`;
+        body.innerHTML = `
+          <div class="kpi-strip">
+            <div class="kpi-tile"><span class="label-mono">SUM</span><span class="kpi-val">40</span></div>
+            <div class="kpi-tile"><span class="label-mono">AVERAGE</span><span class="kpi-val">10</span></div>
+            <div class="kpi-tile"><span class="label-mono">MIN / MAX</span><span class="kpi-val">8 / 12</span></div>
+          </div>
+        `;
+      } else if (labType === `chartAnatomy8`) {
+        title.textContent = `Інтерактивна схема об’єктів діаграми (натисніть на елемент)`;
+        const parts = {
+          area: `Область діаграми — вся рамка, що містить діаграму та її підписи.`,
+          plot: `Область побудови — внутрішня зона, де розташовані стовпці або лінії рядів даних.`,
+          title: `Назва діаграми — заголовок, що пояснює зміст графіка.`,
+          legend: `Легенда — умовні позначення відповідності кольорів рядам даних.`,
+          axis: `Осі (горизонтальна X та вертикальна Y) — шкали категорій і числових значень.`
+        };
+        const cur = labState.selectedChartPart || `plot`;
+        body.innerHTML = `
+          <div class="btn-row" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="tool-btn ${cur===`area`?`is-active`:``}" onclick="setChartPart('area')">Область діаграми</button>
+            <button type="button" class="tool-btn ${cur===`title`?`is-active`:``}" onclick="setChartPart('title')">Назва</button>
+            <button type="button" class="tool-btn ${cur===`plot`?`is-active`:``}" onclick="setChartPart('plot')">Область побудови</button>
+            <button type="button" class="tool-btn ${cur===`legend`?`is-active`:``}" onclick="setChartPart('legend')">Легенда</button>
+            <button type="button" class="tool-btn ${cur===`axis`?`is-active`:``}" onclick="setChartPart('axis')">Осі</button>
+          </div>
+          <svg viewBox="0 0 420 175" style="width:100%;max-width:460px;background:var(--surface-container);display:block;" role="img" aria-label="Схема елементів діаграми">
+            <rect x="6" y="6" width="408" height="163" fill="var(--background)" stroke="${cur===`area`?`var(--primary)`:`var(--outline-variant)`}" stroke-width="${cur===`area`?3:1}"/>
+            <text x="150" y="24" font-size="12" font-weight="600" fill="${cur===`title`?`var(--primary)`:`var(--on-surface)`}">Успішність за семестри</text>
+            <rect x="44" y="34" width="265" height="106" fill="${cur===`plot`?`var(--primary-container)`:`var(--surface-container)`}" stroke="${cur===`plot`?`var(--primary)`:`var(--outline-variant)`}"/>
+            <line x1="44" y1="140" x2="309" y2="140" stroke="${cur===`axis`?`var(--primary)`:`var(--on-surface)`}" stroke-width="${cur===`axis`?3:1.5}"/>
+            <line x1="44" y1="34" x2="44" y2="140" stroke="${cur===`axis`?`var(--primary)`:`var(--on-surface)`}" stroke-width="${cur===`axis`?3:1.5}"/>
+            <rect x="75" y="70" width="32" height="70" fill="var(--data-1)"/>
+            <rect x="145" y="50" width="32" height="90" fill="var(--data-1)"/>
+            <rect x="215" y="62" width="32" height="78" fill="var(--data-1)"/>
+            <rect x="322" y="54" width="80" height="44" fill="var(--surface-container)" stroke="${cur===`legend`?`var(--primary)`:`var(--outline-variant)`}" stroke-width="${cur===`legend`?2:1}"/>
+            <rect x="330" y="68" width="10" height="10" fill="var(--data-1)"/>
+            <text x="345" y="77" font-size="10" fill="var(--on-surface)">І сем.</text>
+          </svg>
+          <div class="notice" style="margin-top: var(--space-sm);"><span>${parts[cur]}</span></div>
+        `;
+      } else if (labType === `sortFilter8`) {
+        title.textContent = `Порівняння: Сортування vs Фільтрування`;
+        body.innerHTML = `
+          <div class="kpi-strip" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="kpi-tile"><span class="label-mono">Сортування</span><span class="helper-text" style="color:var(--on-surface);">Змінює порядок усіх рядків таблиці (напр., за зростанням чи спаданням).</span></div>
+            <div class="kpi-tile"><span class="label-mono">Фільтрування</span><span class="helper-text" style="color:var(--on-surface);">Залишає видимими лише рядки за умовою; решту тимчасово приховує.</span></div>
+          </div>
+        `;
+      } else if (labType === `absMixed9`) {
+        title.textContent = `Симулятор клавіші F4: як символ $ керує копіюванням`;
+        const ref = `${labState.absLockCol ? `$` : ``}B${labState.absLockRow ? `$` : ``}4`;
+        const refType = labState.absLockCol && labState.absLockRow ? `Абсолютне` : (!labState.absLockCol && !labState.absLockRow ? `Відносне` : `Мішане`);
+        const rightRef = `${labState.absLockCol ? `$B` : `C`}${labState.absLockRow ? `$4` : `4`}`;
+        const downRef = `${labState.absLockCol ? `$B` : `B`}${labState.absLockRow ? `$4` : `5`}`;
+        body.innerHTML = `
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-compact" onclick="cycleLabF4()">Натиснути F4 (перемкнути $)</button>
+            <span class="mono-code" style="font-size:1rem;">=${ref}</span>
+            <span class="tag">${refType} посилання</span>
+          </div>
+          <div class="kpi-strip" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-sm);">
+            <div class="kpi-tile"><span class="label-mono">Копіювання праворуч (→ 1 стовпець)</span><span class="kpi-val">=${rightRef}</span></div>
+            <div class="kpi-tile"><span class="label-mono">Копіювання вниз (↓ 1 рядок)</span><span class="kpi-val">=${downRef}</span></div>
+          </div>
+        `;
+      } else if (labType === `logic9`) {
+        title.textContent = `Інтерактивна перевірка логічної функції =IF(Факт>План; "Премія 20%"; "Без премії")`;
+        const ok = labState.logicA > labState.logicB;
+        body.innerHTML = `
+          <div class="chart-controls">
+            <div class="field">
+              <label for="lab-fact">Факт (C2): <strong>${labState.logicA}</strong></label>
+              <input id="lab-fact" type="range" min="60" max="160" value="${labState.logicA}" oninput="setLabLogicFact(this.value)">
+            </div>
+            <div class="field">
+              <label for="lab-plan">План (B2): <strong>${labState.logicB}</strong></label>
+              <input id="lab-plan" type="range" min="60" max="160" value="${labState.logicB}" oninput="setLabLogicPlan(this.value)">
+            </div>
+          </div>
+          <div class="notice ${ok ? `notice-ok` : `notice-warn`}" style="margin-top: var(--space-sm);">
+            <span>Умова <span class="mono-code">${labState.logicA} &gt; ${labState.logicB}</span> має значення <strong>${ok ? `TRUE` : `FALSE`}</strong> → Результат: <strong>${ok ? `Премія 20%` : `Без премії`}</strong></span>
+          </div>
+        `;
+      } else if (labType === `model9`) {
+        title.textContent = `Швидкий розрахунок фізичної моделі S(t) = v0·t + a·t²/2 за t = 5 с`;
+        const s5 = labState.modelV0 * 5 + (labState.modelA * 25) / 2;
+        body.innerHTML = `
+          <div class="chart-controls">
+            <div class="field">
+              <label for="lab-v0">Початкова швидкість v0: <strong>${labState.modelV0} м/с</strong></label>
+              <input id="lab-v0" type="range" min="0" max="15" value="${labState.modelV0}" oninput="setLabModelV0(this.value)">
+            </div>
+            <div class="field">
+              <label for="lab-a">Прискорення a: <strong>${labState.modelA} м/с²</strong></label>
+              <input id="lab-a" type="range" min="0" max="10" value="${labState.modelA}" oninput="setLabModelA(this.value)">
+            </div>
+          </div>
+          <div class="notice" style="margin-top: var(--space-sm);">
+            <span>При <span class="mono-code">t = 5 с</span> пройдений шлях <span class="mono-code">S = ${labState.modelV0}·5 + ${labState.modelA}·25/2</span> = <strong>${s5} м</strong>.</span>
+          </div>
+        `;
+      }
+    }
+
+    function setMiniCell(addr) { labState.selectedMiniCell = addr; renderConceptLab(`addressing7`); }
+    function stepRelCopy(d) { labState.relCopyCount = Math.max(1, Math.min(4, labState.relCopyCount + d)); renderConceptLab(`relshift7`); }
+    function setChartPart(p) { labState.selectedChartPart = p; renderConceptLab(`chartAnatomy8`); }
+    function cycleLabF4() {
+      if (labState.absLockCol && labState.absLockRow) { labState.absLockCol = false; labState.absLockRow = true; }
+      else if (!labState.absLockCol && labState.absLockRow) { labState.absLockCol = true; labState.absLockRow = false; }
+      else if (labState.absLockCol && !labState.absLockRow) { labState.absLockCol = false; labState.absLockRow = false; }
+      else { labState.absLockCol = true; labState.absLockRow = true; }
+      renderConceptLab(`absMixed9`);
+    }
+    function setLabLogicFact(val) { labState.logicA = Number(val); renderConceptLab(`logic9`); }
+    function setLabLogicPlan(val) { labState.logicB = Number(val); renderConceptLab(`logic9`); }
+    function setLabModelV0(val) { labState.modelV0 = Number(val); renderConceptLab(`model9`); }
+    function setLabModelA(val) { labState.modelA = Number(val); renderConceptLab(`model9`); }
+
+    /* ============================================================
+       8. SECTION 2: SPREADSHEET TRAINER & LIVE CHART
+       ============================================================ */
+    function renderCaseStrip() {
+      const strip = document.getElementById(`case-strip`);
+      if (!strip) return;
+      const ordered = [
+        ...PRACTICAL_CASES.filter(c => c.grade === state.grade),
+        ...PRACTICAL_CASES.filter(c => c.grade !== state.grade)
+      ];
+      strip.innerHTML = ordered.map(c => {
+        const done = state.completedCases.includes(c.id);
+        const active = state.activeCaseId === c.id;
+        return `
+          <button type="button" class="case-btn ${active ? `is-active` : ``}" onclick="loadCase('${c.id}', true)">
+            <span>${done ? `✓` : ``} ${c.title}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function loadCase(caseId, shouldPersist) {
+      const c = PRACTICAL_CASES.find(x => x.id === caseId);
+      if (!c) return;
+      state.activeCaseId = caseId;
+      state.gridCells = JSON.parse(JSON.stringify(c.cells));
+      state.namedCells = Object.assign({}, c.namedCells || {});
+      state.condFmt = c.condFmt || `none`;
+      state.activeFilter = null;
+      state.editingCell = null;
+      state.selectedCell = `A1`;
+
+      const fExpr = document.getElementById(`filter-expr`);
+      if (fExpr) fExpr.value = ``;
+      const condSel = document.getElementById(`tool-condfmt`);
+      if (condSel) condSel.value = state.condFmt;
+
+      const cType = document.getElementById(`chart-type`);
+      const cTitle = document.getElementById(`chart-title-input`);
+      const cLabels = document.getElementById(`chart-labels-range`);
+      const cVals = document.getElementById(`chart-values-range`);
+      if (cType && c.chart) cType.value = c.chart.type;
+      if (cTitle && c.chart) cTitle.value = c.chart.title;
+      if (cLabels && c.chart) cLabels.value = c.chart.labels;
+      if (cVals && c.chart) cVals.value = c.chart.values;
+
+      const fb = document.getElementById(`task-feedback`);
+      if (fb) fb.textContent = ``;
+      const hint = document.getElementById(`task-hint`);
+      if (hint) hint.hidden = true;
+
+      renderCaseBanner();
+      renderCaseStrip();
+      renderSpreadsheet();
+      renderLiveChart();
+      if (shouldPersist) persistState();
+    }
+
+    function resetCurrentCase() {
+      loadCase(state.activeCaseId, true);
+    }
+
+    function renderCaseBanner() {
+      const c = PRACTICAL_CASES.find(x => x.id === state.activeCaseId);
+      if (!c) return;
+      const tTitle = document.getElementById(`task-title`);
+      const tDesc = document.getElementById(`task-desc`);
+      const tHint = document.getElementById(`task-hint`);
+      const tTag = document.getElementById(`task-status-tag`);
+      const done = state.completedCases.includes(c.id);
+
+      if (tTitle) tTitle.textContent = c.title;
+      if (tDesc) tDesc.textContent = c.desc;
+      if (tHint) tHint.textContent = `Підказка: ${c.hint}`;
+      if (tTag) {
+        tTag.textContent = done ? `Зараховано` : `Очікує перевірки`;
+        tTag.className = `tag ${done ? `tag-ok` : ``}`;
+      }
+    }
+
+    function toggleTaskHint() {
+      const hint = document.getElementById(`task-hint`);
+      if (hint) hint.hidden = !hint.hidden;
+    }
+
+    function verifyCurrentTask() {
+      const c = PRACTICAL_CASES.find(x => x.id === state.activeCaseId);
+      if (!c) return;
+      const res = c.verify(addr => evaluateCell(addr));
+      const fb = document.getElementById(`task-feedback`);
+      const banner = document.getElementById(`task-banner`);
+      if (fb) fb.textContent = res.msg;
+      if (banner) {
+        banner.className = `notice ${res.ok ? `notice-ok` : `notice-warn`}`;
+      }
+      if (res.ok && !state.completedCases.includes(c.id)) {
+        state.completedCases.push(c.id);
+      }
+      renderCaseBanner();
+      renderCaseStrip();
+      updateProgressUI();
+      updateExportPreview();
+      persistState();
+    }
+
+    function getVisibleRowIndices() {
+      const all = [];
+      for (let r = 0; r < ROWS; r++) {
+        if (!state.activeFilter || r === 0) { all.push(r); continue; }
+        const addr = rcToAddr(state.activeFilter.col, r, false, false);
+        const ev = evaluateCell(addr);
+        const expr = state.activeFilter.expr.trim();
+        let match = true;
+        const cmpMatch = /^(>=|<=|<>|>|<|=)\s*(.+)$/.exec(expr);
+        if (cmpMatch) {
+          const op = cmpMatch[1];
+          const targetNum = parseFloat(cmpMatch[2].replace(`,`, `.`));
+          if (!isNaN(targetNum) && ev.isNum) {
+            if (op === `>`) match = ev.num > targetNum;
+            else if (op === `<`) match = ev.num < targetNum;
+            else if (op === `>=`) match = ev.num >= targetNum;
+            else if (op === `<=`) match = ev.num <= targetNum;
+            else if (op === `=`) match = ev.num === targetNum;
+            else if (op === `<>`) match = ev.num !== targetNum;
+          } else if (ev.isEmpty) {
+            match = false;
+          }
+        } else {
+          match = ev.display.toLowerCase().includes(expr.toLowerCase());
+        }
+        if (match) all.push(r);
+      }
+      return all;
+    }
+
+    function renderSpreadsheet() {
+      const table = document.getElementById(`sheet-table`);
+      if (!table) return;
+      const selRC = addrToRC(state.selectedCell) || { col: 0, row: 0 };
+      const visibleRows = getVisibleRowIndices();
+
+      // Compute numeric min/max for conditional formatting across non-header numeric cells
+      let numMin = Infinity, numMax = -Infinity;
+      for (let r = 1; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const a = rcToAddr(c, r, false, false);
+          const cellObj = state.gridCells[a];
+          if (cellObj && cellObj.hdr) continue;
+          const ev = evaluateCell(a);
+          if (ev.isNum) {
+            if (ev.num < numMin) numMin = ev.num;
+            if (ev.num > numMax) numMax = ev.num;
+          }
+        }
+      }
+      if (!isFinite(numMin)) { numMin = 0; numMax = 100; }
+
+      // Highlight referenced cells in selected formula
+      const refSet = new Set();
+      const rawSel = getRaw(state.selectedCell);
+      if (rawSel.startsWith(`=`)) {
+        const matches = rawSel.match(/\$?[A-G]\$?[1-9][0-9]?/gi) || [];
+        matches.forEach(m => refSet.add(m.replace(/\$/g, ``).toUpperCase()));
+      }
+
+      let html = `<thead><tr><th class="row-hdr"></th>`;
+      for (let c = 0; c < COLS; c++) {
+        html += `<th class="${c === selRC.col ? `is-col-active` : ``}">${COL_NAMES[c]}</th>`;
+      }
+      html += `</tr></thead><tbody>`;
+
+      for (const r of visibleRows) {
+        html += `<tr><th class="row-hdr ${r === selRC.row ? `is-row-active` : ``}">${r + 1}</th>`;
+        for (let c = 0; c < COLS; c++) {
+          const addr = rcToAddr(c, r, false, false);
+          const cellObj = state.gridCells[addr] || {};
+          const ev = evaluateCell(addr);
+          const isSel = addr === state.selectedCell;
+          const isEditing = addr === state.editingCell;
+          const isRef = refSet.has(addr);
+
+          const classes = [`sheet-cell`];
+          if (ev.err) classes.push(`is-error`);
+          else if (ev.isNum) classes.push(`is-num`);
+          else classes.push(`is-text`);
+          if (cellObj.bold) classes.push(`is-bold`);
+          if (cellObj.hdr) classes.push(`is-header-row`);
+          if (cellObj.align) classes.push(`align-${cellObj.align}`);
+          if (isSel) classes.push(`is-selected`);
+          if (isRef) classes.push(`is-ref-highlight`);
+
+          let inlineStyle = ``;
+          let extraPrefix = ``;
+          let barHtml = ``;
+          if (!cellObj.hdr && r > 0 && ev.isNum && state.condFmt !== `none`) {
+            const ratio = numMax > numMin ? (ev.num - numMin) / (numMax - numMin) : 0.5;
+            if (state.condFmt === `gt_threshold`) {
+              if (ev.num >= 9) inlineStyle = `background: var(--positive-container);`;
+              else if (ev.num <= 6) inlineStyle = `background: var(--error-container);`;
+            } else if (state.condFmt === `color_scale`) {
+              if (ratio >= 0.66) inlineStyle = `background: var(--heatmap-high);`;
+              else if (ratio >= 0.33) inlineStyle = `background: var(--heatmap-mid);`;
+              else inlineStyle = `background: var(--heatmap-low);`;
+            } else if (state.condFmt === `data_bars`) {
+              const pct = Math.max(4, Math.min(96, Math.round(ratio * 100)));
+              barHtml = `<span class="cell-bar-bg" style="width:${pct}%;"></span>`;
+            } else if (state.condFmt === `traffic_lights`) {
+              const cls = ratio >= 0.66 ? `traffic-high` : (ratio >= 0.33 ? `traffic-mid` : `traffic-low`);
+              extraPrefix = `<span class="traffic-dot ${cls}"></span>`;
+            }
+          }
+
+          html += `<td class="${classes.join(` `)}" style="${inlineStyle}" data-addr="${addr}" onclick="selectCell('${addr}')" ondblclick="startEditCell('${addr}')">`;
+          if (isEditing) {
+            html += `<input type="text" id="inline-cell-editor" class="cell-editor" value="${escapeHtmlAttr(getRaw(addr))}" onkeydown="handleInlineEditorKey(event, '${addr}')" onblur="commitInlineEditor('${addr}')">`;
+          } else {
+            html += `${barHtml}<span class="cell-content">${extraPrefix}${escapeHtml(ev.display)}</span>`;
+            if (isSel) {
+              html += `<span class="fill-handle" title="Натисніть або перетягніть для автозаповнення" onmousedown="startFillDrag(event)"></span>`;
+            }
+          }
+          html += `</td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody>`;
+      table.innerHTML = html;
+
+      // Sync formula bar & name box
+      const nameBox = document.getElementById(`name-box`);
+      const fInput = document.getElementById(`formula-input`);
+      const infoBar = document.getElementById(`cell-info-bar`);
+      const selEv = evaluateCell(state.selectedCell);
+      if (nameBox) nameBox.value = state.namedCells[state.selectedCell] || state.selectedCell;
+      if (fInput && document.activeElement !== fInput) fInput.value = getRaw(state.selectedCell);
+      if (infoBar) {
+        const aliasTxt = state.namedCells[state.selectedCell] ? ` (ім’я: ${state.namedCells[state.selectedCell]})` : ``;
+        infoBar.textContent = `Клітинка: ${state.selectedCell}${aliasTxt} • Результат: ${selEv.display || `—`}`;
+      }
+
+      if (state.editingCell) {
+        const ed = table.querySelector(`input.cell-editor`);
+        if (ed) { ed.focus(); ed.setSelectionRange(ed.value.length, ed.value.length); }
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+    }
+    function escapeHtmlAttr(s) {
+      return escapeHtml(s).replace(/"/g, `&quot;`);
+    }
+
+    function selectCell(addr) {
+      if (state.editingCell && state.editingCell !== addr) {
+        commitInlineEditor(state.editingCell);
+      }
+      state.selectedCell = addr;
+      renderSpreadsheet();
+    }
+
+    function startEditCell(addr) {
+      state.selectedCell = addr;
+      state.editingCell = addr;
+      renderSpreadsheet();
+    }
+
+    function handleInlineEditorKey(ev, addr) {
+      if (ev.key === `Enter`) {
+        ev.preventDefault();
+        commitInlineEditor(addr);
+        const rc = addrToRC(addr);
+        if (rc && rc.row + 1 < ROWS) selectCell(rcToAddr(rc.col, rc.row + 1, false, false));
+      } else if (ev.key === `Escape`) {
+        state.editingCell = null;
+        renderSpreadsheet();
+      } else if (ev.key === `F4`) {
+        ev.preventDefault();
+        ev.target.value = cycleRefTokenInString(ev.target.value);
+      }
+    }
+
+    function commitInlineEditor(addr) {
+      const table = document.getElementById(`sheet-table`);
+      const ed = table ? table.querySelector(`input.cell-editor`) : null;
+      if (!ed) { state.editingCell = null; return; }
+      setCellRaw(addr, ed.value);
+      state.editingCell = null;
+      renderSpreadsheet();
+      renderLiveChart();
+      persistState();
+    }
+
+    function setCellRaw(addr, val) {
+      if (!state.gridCells[addr]) state.gridCells[addr] = {};
+      state.gridCells[addr].v = val;
+    }
+
+    function handleFormulaTyping(val) {
+      setCellRaw(state.selectedCell, val);
+    }
+
+    function handleFormulaKey(ev) {
+      if (ev.key === `Enter`) {
+        ev.preventDefault();
+        commitFormulaInput();
+      } else if (ev.key === `F4`) {
+        ev.preventDefault();
+        cycleF4InFormula();
+      }
+    }
+
+    function commitFormulaInput() {
+      const fInput = document.getElementById(`formula-input`);
+      if (fInput) setCellRaw(state.selectedCell, fInput.value);
+      renderSpreadsheet();
+      renderLiveChart();
+      persistState();
+    }
+
+    function handleNameBoxKey(ev) {
+      if (ev.key !== `Enter`) return;
+      ev.preventDefault();
+      const val = ev.target.value.trim();
+      if (!val) return;
+      const rc = addrToRC(val);
+      if (rc) {
+        selectCell(rcToAddr(rc.col, rc.row, false, false));
+      } else if (/^[A-Za-zА-Яа-яІіЇїЄєҐґ_][A-Za-zА-Яа-яІіЇїЄєҐґ0-9_]*$/.test(val)) {
+        state.namedCells[state.selectedCell] = val;
+        renderSpreadsheet();
+        persistState();
+      }
+    }
+
+    function cycleRefTokenInString(str) {
+      const matches = [...str.matchAll(/(\$?)([A-G])(\$?)([1-9][0-9]?)/gi)];
+      if (!matches.length) return str;
+      const last = matches[matches.length - 1];
+      const lc = last[1] === `$`, col = last[2].toUpperCase(), lr = last[3] === `$`, row = last[4];
+      let next = ``;
+      if (!lc && !lr) next = `$${col}$${row}`;
+      else if (lc && lr) next = `${col}$${row}`;
+      else if (!lc && lr) next = `$${col}${row}`;
+      else next = `${col}${row}`;
+      return str.slice(0, last.index) + next + str.slice(last.index + last[0].length);
+    }
+
+    function cycleF4InFormula() {
+      const fInput = document.getElementById(`formula-input`);
+      if (!fInput) return;
+      fInput.value = cycleRefTokenInString(fInput.value);
+      setCellRaw(state.selectedCell, fInput.value);
+      renderSpreadsheet();
+      persistState();
+    }
+
+    function startFillDrag(ev) {
+      ev.stopPropagation();
+      dragFillActive = true;
+      const startRC = addrToRC(state.selectedCell);
+      function onUp(upEv) {
+        document.removeEventListener(`mouseup`, onUp);
+        if (!dragFillActive || !startRC) return;
+        dragFillActive = false;
+        const target = document.elementFromPoint(upEv.clientX, upEv.clientY);
+        const td = target ? target.closest(`td.sheet-cell`) : null;
+        if (!td || !td.dataset.addr) return;
+        const endRC = addrToRC(td.dataset.addr);
+        if (!endRC) return;
+        autoFillTo(startRC, endRC);
+      }
+      document.addEventListener(`mouseup`, onUp);
+    }
+
+    function autoFillDirection(dir) {
+      const rc = addrToRC(state.selectedCell);
+      if (!rc) return;
+      if (dir === `down` && rc.row + 1 < ROWS) {
+        autoFillTo(rc, { col: rc.col, row: rc.row + 1 });
+        selectCell(rcToAddr(rc.col, rc.row + 1, false, false));
+      } else if (dir === `right` && rc.col + 1 < COLS) {
+        autoFillTo(rc, { col: rc.col + 1, row: rc.row });
+        selectCell(rcToAddr(rc.col + 1, rc.row, false, false));
+      }
+    }
+
+    function autoFillTo(startRC, endRC) {
+      const srcAddr = rcToAddr(startRC.col, startRC.row, false, false);
+      const srcRaw = getRaw(srcAddr);
+      const srcObj = state.gridCells[srcAddr] || {};
+
+      if (endRC.col === startRC.col && endRC.row > startRC.row) {
+        // Check arithmetic progression from previous row
+        let step = 0;
+        const prevAddr = startRC.row > 0 ? rcToAddr(startRC.col, startRC.row - 1, false, false) : null;
+        const curNum = !srcRaw.startsWith(`=`) ? Number(srcRaw) : NaN;
+        const prevNum = prevAddr && !getRaw(prevAddr).startsWith(`=`) ? Number(getRaw(prevAddr)) : NaN;
+        if (!isNaN(curNum) && !isNaN(prevNum) && getRaw(prevAddr) !== ``) step = curNum - prevNum;
+
+        for (let r = startRC.row + 1; r <= endRC.row; r++) {
+          const dst = rcToAddr(startRC.col, r, false, false);
+          let val = srcRaw;
+          if (srcRaw.startsWith(`=`)) val = shiftFormulaRefs(srcRaw, 0, r - startRC.row);
+          else if (!isNaN(curNum) && step !== 0) val = String(curNum + step * (r - startRC.row));
+          state.gridCells[dst] = { v: val, fmt: srcObj.fmt, align: srcObj.align, bold: srcObj.bold };
+        }
+      } else if (endRC.row === startRC.row && endRC.col > startRC.col) {
+        for (let c = startRC.col + 1; c <= endRC.col; c++) {
+          const dst = rcToAddr(c, startRC.row, false, false);
+          const val = srcRaw.startsWith(`=`) ? shiftFormulaRefs(srcRaw, c - startRC.col, 0) : srcRaw;
+          state.gridCells[dst] = { v: val, fmt: srcObj.fmt, align: srcObj.align, bold: srcObj.bold };
+        }
+      }
+      renderSpreadsheet();
+      renderLiveChart();
+      persistState();
+    }
+
+    function toggleCellBold() {
+      const c = state.gridCells[state.selectedCell] || {};
+      c.bold = !c.bold;
+      state.gridCells[state.selectedCell] = c;
+      renderSpreadsheet();
+      persistState();
+    }
+    function setCellAlign(align) {
+      const c = state.gridCells[state.selectedCell] || {};
+      c.align = align;
+      state.gridCells[state.selectedCell] = c;
+      renderSpreadsheet();
+      persistState();
+    }
+    function setCellNumFormat(fmt) {
+      const c = state.gridCells[state.selectedCell] || {};
+      c.fmt = fmt;
+      state.gridCells[state.selectedCell] = c;
+      renderSpreadsheet();
+      persistState();
+    }
+    function applyConditionalRule(rule) {
+      state.condFmt = rule;
+      renderSpreadsheet();
+      persistState();
+    }
+
+    function sortBySelectedCol(dir) {
+      const rc = addrToRC(state.selectedCell);
+      if (!rc) return;
+      // Collect data rows (1..ROWS-1) that are non-empty in the first 3 cols and not RAZOM summary row
+      const dataRows = [];
+      const rowIndices = [];
+      for (let r = 1; r < ROWS; r++) {
+        const a0 = rcToAddr(0, r, false, false);
+        const firstVal = getRaw(a0).toUpperCase();
+        if (firstVal === `РАЗОМ`) continue;
+        let hasAny = false;
+        for (let c = 0; c < COLS; c++) {
+          if (getRaw(rcToAddr(c, r, false, false)) !== ``) hasAny = true;
+        }
+        if (!hasAny) continue;
+        const sortCell = evaluateCell(rcToAddr(rc.col, r, false, false));
+        const rowCells = [];
+        for (let c = 0; c < COLS; c++) rowCells.push(state.gridCells[rcToAddr(c, r, false, false)] || null);
+        dataRows.push({ sortVal: sortCell.isNum ? sortCell.num : sortCell.display, isNum: sortCell.isNum, cells: rowCells });
+        rowIndices.push(r);
+      }
+      dataRows.sort((a, b) => {
+        if (a.isNum && b.isNum) return dir === `asc` ? a.sortVal - b.sortVal : b.sortVal - a.sortVal;
+        return dir === `asc`
+          ? String(a.sortVal).localeCompare(String(b.sortVal), `uk`)
+          : String(b.sortVal).localeCompare(String(a.sortVal), `uk`);
+      });
+      dataRows.forEach((rowObj, idx) => {
+        const r = rowIndices[idx];
+        for (let c = 0; c < COLS; c++) {
+          const addr = rcToAddr(c, r, false, false);
+          if (rowObj.cells[c]) state.gridCells[addr] = rowObj.cells[c];
+          else delete state.gridCells[addr];
+        }
+      });
+      renderSpreadsheet();
+      renderLiveChart();
+      persistState();
+    }
+
+    function applyRowFilter() {
+      const rc = addrToRC(state.selectedCell);
+      const exprEl = document.getElementById(`filter-expr`);
+      if (!rc || !exprEl || !exprEl.value.trim()) return;
+      state.activeFilter = { col: rc.col, expr: exprEl.value.trim() };
+      renderSpreadsheet();
+      renderLiveChart();
+    }
+    function clearRowFilter() {
+      state.activeFilter = null;
+      const exprEl = document.getElementById(`filter-expr`);
+      if (exprEl) exprEl.value = ``;
+      renderSpreadsheet();
+      renderLiveChart();
+    }
+
+    function renderLiveChart() {
+      const canvas = document.getElementById(`live-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const type = (document.getElementById(`chart-type`) || {}).value || `bar`;
+      const title = (document.getElementById(`chart-title-input`) || {}).value || `Діаграма`;
+      const lblRange = (document.getElementById(`chart-labels-range`) || {}).value || `A2:A6`;
+      const valRange = (document.getElementById(`chart-values-range`) || {}).value || `D2:D6`;
+      const showLegend = Boolean((document.getElementById(`chart-show-legend`) || {}).checked);
+      const showValues = Boolean((document.getElementById(`chart-show-values`) || {}).checked);
+
+      const lblAddrs = expandRange(lblRange);
+      const labels = lblAddrs.map(a => evaluateCell(a).display || a);
+
+      const styles = getComputedStyle(document.documentElement);
+      const palette = [
+        styles.getPropertyValue(`--data-1`).trim(),
+        styles.getPropertyValue(`--data-2`).trim(),
+        styles.getPropertyValue(`--data-3`).trim(),
+        styles.getPropertyValue(`--data-4`).trim(),
+        styles.getPropertyValue(`--primary`).trim(),
+        styles.getPropertyValue(`--tertiary`).trim()
+      ];
+
+      // Support multi-column value range (e.g. B4:C7)
+      const parts = valRange.split(`:`);
+      let datasets = [];
+      if (parts.length === 2) {
+        const p1 = addrToRC(parts[0]), p2 = addrToRC(parts[1]);
+        if (p1 && p2) {
+          const cMin = Math.min(p1.col, p2.col), cMax = Math.max(p1.col, p2.col);
+          const rMin = Math.min(p1.row, p2.row), rMax = Math.max(p1.row, p2.row);
+          for (let c = cMin; c <= cMax; c++) {
+            const seriesData = [];
+            for (let r = rMin; r <= rMax; r++) {
+              const ev = evaluateCell(rcToAddr(c, r, false, false));
+              if (type === `scatter`) {
+                const xEv = evaluateCell(lblAddrs[r - rMin] || `A1`);
+                seriesData.push({ x: xEv.isNum ? xEv.num : r, y: ev.isNum ? ev.num : 0 });
+              } else {
+                seriesData.push(ev.isNum ? ev.num : 0);
+              }
+            }
+            const hdrCell = evaluateCell(rcToAddr(c, Math.max(0, rMin - 1), false, false)).display;
+            const colColor = palette[(c - cMin) % palette.length];
+            datasets.push({
+              label: hdrCell || `Ряд ${COL_NAMES[c]}`,
+              data: seriesData,
+              backgroundColor: type === `pie` ? palette : colColor,
+              borderColor: colColor,
+              borderWidth: type === `line` ? 2 : 1,
+              tension: 0.25,
+              pointRadius: type === `scatter` || type === `line` ? 4 : 0
+            });
+          }
+        }
+      }
+
+      if (liveChartInstance) liveChartInstance.destroy();
+      const valLabelsPlugin = {
+        id: `customValueLabels`,
+        afterDatasetsDraw(chart) {
+          if (!showValues || type === `pie`) return;
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.font = `11px IBM Plex Mono, monospace`;
+          ctx.fillStyle = styles.getPropertyValue(`--on-surface`).trim();
+          ctx.textAlign = `center`;
+          chart.data.datasets.forEach((ds, i) => {
+            const meta = chart.getDatasetMeta(i);
+            meta.data.forEach((pt, idx) => {
+              const rawV = ds.data[idx];
+              const txt = typeof rawV === `object` ? String(rawV.y) : String(rawV);
+              ctx.fillText(txt, pt.x, pt.y - 6);
+            });
+          });
+          ctx.restore();
+        }
+      };
+
+      liveChartInstance = new Chart(canvas, {
+        type: type,
+        data: { labels: type === `scatter` ? undefined : labels, datasets },
+        plugins: [valLabelsPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: showLegend, position: `top`, labels: { boxWidth: 12 } },
+            title: { display: true, text: title, align: `start`, font: { size: 14, weight: `600` } }
+          },
+          scales: type === `pie` ? {} : {
+            y: { beginAtZero: true, grid: { color: styles.getPropertyValue(`--outline-variant`).trim() } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function exportSheetCsv() {
+      const lines = [];
+      for (let r = 0; r < ROWS; r++) {
+        const rowVals = [];
+        let hasData = false;
+        for (let c = 0; c < COLS; c++) {
+          const ev = evaluateCell(rcToAddr(c, r, false, false));
+          if (ev.display !== ``) hasData = true;
+          rowVals.push(`"${String(ev.display).replace(/"/g, `""`)}"`);
+        }
+        if (hasData) lines.push(rowVals.join(`,`));
+      }
+      const csv = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `tabytsya_${state.activeCaseId}.csv`
+        });
+      }
+    }
+
+    /* ============================================================
+       9. SECTION 3: QUIZ, PDF EXPORT & TEACHER EMAIL
+       ============================================================ */
+    function renderQuiz() {
+      const questions = QUIZZES_BY_GRADE[state.grade];
+      if (!questions || !questions.length) return;
+      if (state.quizIndex >= questions.length) state.quizIndex = 0;
+      const q = questions[state.quizIndex];
+
+      const kicker = document.getElementById(`quiz-grade-kicker`);
+      const counter = document.getElementById(`quiz-counter`);
+      const dots = document.getElementById(`quiz-dots`);
+      const qDiff = document.getElementById(`quiz-q-diff`);
+      const qType = document.getElementById(`quiz-q-type`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const inputArea = document.getElementById(`quiz-input-area`);
+      const fb = document.getElementById(`quiz-feedback`);
+      const fbTxt = document.getElementById(`quiz-feedback-text`);
+
+      if (kicker) kicker.textContent = `Розділ 3 • Тест за ${state.grade} клас`;
+      if (counter) counter.textContent = `Питання ${state.quizIndex + 1} з ${questions.length}`;
+      if (dots) {
+        dots.innerHTML = questions.map((item, i) => {
+          const ans = state.quizAnswers[item.id];
+          const cls = i === state.quizIndex ? `btn-primary` : (ans ? (ans.correct ? `btn-secondary` : `btn-tertiary`) : `btn-tertiary`);
+          return `<button type="button" class="btn btn-compact ${cls}" onclick="goToQuizQuestion(${i})">${i + 1}</button>`;
+        }).join(``);
+      }
+
+      const diffMap = { basic: `Базовий (○)`, medium: `Достатній (●)`, high: `Високий (*)` };
+      if (qDiff) qDiff.textContent = diffMap[q.diff] || `Базовий`;
+      if (qType) qType.textContent = q.type === `input` ? `Практична формула` : `Вибір відповіді`;
+      if (qText) qText.textContent = q.q;
+
+      const saved = state.quizAnswers[q.id];
+      const isChecked = Boolean(state.quizChecked[q.id]);
+
+      if (inputArea) {
+        if (q.type === `mc`) {
+          inputArea.innerHTML = `<div class="option-list">` + q.options.map((opt, idx) => {
+            const sel = saved && saved.val === idx;
+            let cls = `option-btn`;
+            if (isChecked) {
+              if (idx === q.answer) cls += ` is-correct`;
+              else if (sel) cls += ` is-wrong`;
+            } else if (sel) {
+              cls += ` is-selected`;
+            }
+            return `<button type="button" class="${cls}" onclick="selectMcOption('${q.id}', ${idx})"><span class="mono-code">${idx + 1}</span><span>${escapeHtml(opt)}</span></button>`;
+          }).join(``) + `</div>`;
+        } else {
+          const val = saved ? saved.val : ``;
+          inputArea.innerHTML = `
+            <div class="field">
+              <label for="quiz-formula-answer">Ваша формула</label>
+              <input type="text" id="quiz-formula-answer" class="input-ctrl" style="font-family: var(--font-label);" value="${escapeHtmlAttr(val)}" placeholder="${q.placeholder}" oninput="setFormulaQuizAnswer('${q.id}', this.value)">
+            </div>
+          `;
+        }
+      }
+
+      if (fb && fbTxt) {
+        if (isChecked && saved) {
+          fb.hidden = false;
+          fb.className = `notice ${saved.correct ? `notice-ok` : `notice-err`}`;
+          fbTxt.textContent = `${saved.correct ? `Правильно! ` : `Потрібно виправити. `}${q.explain}`;
+        } else {
+          fb.hidden = true;
+        }
+      }
+
+      // Update KPIs for current grade
+      let correctCnt = 0;
+      questions.forEach(item => {
+        if (state.quizAnswers[item.id] && state.quizAnswers[item.id].correct) correctCnt++;
+      });
+      const kpiScore = document.getElementById(`kpi-score`);
+      const kpiGrade12 = document.getElementById(`kpi-grade12`);
+      const checkedCount = questions.filter(item => state.quizChecked[item.id]).length;
+      if (kpiScore) kpiScore.textContent = `${correctCnt}/${questions.length}`;
+      if (kpiGrade12) kpiGrade12.textContent = checkedCount > 0 ? String(Math.max(1, Math.round((correctCnt / questions.length) * 12))) : `—`;
+    }
+
+    function selectMcOption(qId, idx) {
+      state.quizAnswers[qId] = { val: idx, correct: false };
+      state.quizChecked[qId] = false;
+      renderQuiz();
+    }
+
+    function setFormulaQuizAnswer(qId, val) {
+      state.quizAnswers[qId] = { val: val, correct: false };
+      state.quizChecked[qId] = false;
+    }
+
+    function checkCurrentQuizAnswer() {
+      const q = QUIZZES_BY_GRADE[state.grade][state.quizIndex];
+      const saved = state.quizAnswers[q.id];
+      if (!saved || saved.val === undefined || saved.val === ``) return;
+
+      let ok = false;
+      if (q.type === `mc`) {
+        ok = saved.val === q.answer;
+      } else {
+        const norm = String(saved.val).replace(/\s+/g, ``).toUpperCase();
+        ok = q.accept.some(a => a.replace(/\s+/g, ``).toUpperCase() === norm);
+      }
+      saved.correct = ok;
+      state.quizChecked[q.id] = true;
+      renderQuiz();
+      updateProgressUI();
+      updateExportPreview();
+      persistState();
+    }
+
+    function prevQuizQuestion() {
+      const len = QUIZZES_BY_GRADE[state.grade].length;
+      state.quizIndex = (state.quizIndex - 1 + len) % len;
+      renderQuiz();
+    }
+    function nextQuizQuestion() {
+      const len = QUIZZES_BY_GRADE[state.grade].length;
+      state.quizIndex = (state.quizIndex + 1) % len;
+      renderQuiz();
+    }
+    function goToQuizQuestion(i) {
+      state.quizIndex = i;
+      renderQuiz();
+    }
+
+    /* ============================================================
+       10. PDF GENERATOR (PURE JS BINARY PDF 1.4) & TEACHER REPORT
+       ============================================================ */
+    function saveProfileInput() {
+      state.profile.name = (document.getElementById(`student-name`) || {}).value || ``;
+      state.profile.className = (document.getElementById(`student-class`) || {}).value || ``;
+      state.profile.email = (document.getElementById(`teacher-email`) || {}).value || ``;
+      state.profile.comment = (document.getElementById(`student-comment`) || {}).value || ``;
+      updateExportPreview();
+      persistState();
+    }
+
+    function buildReportText() {
+      const name = state.profile.name.trim() || `(ПІБ не вказано)`;
+      const cls = state.profile.className.trim() || `${state.grade} клас`;
+      const questions = QUIZZES_BY_GRADE[state.grade];
+      let correctCnt = 0;
+      const details = questions.map((q, i) => {
+        const ans = state.quizAnswers[q.id];
+        const ok = ans && ans.correct;
+        if (ok) correctCnt++;
+        return `${i + 1}. ${ok ? `[+]` : `[-]` } ${q.q.slice(0, 62)}…`;
+      });
+      const grade12 = correctCnt === 0 ? 0 : Math.max(1, Math.round((correctCnt / questions.length) * 12));
+      const totalTopics = TOPICS_BY_GRADE[7].length + TOPICS_BY_GRADE[8].length + TOPICS_BY_GRADE[9].length;
+      const casesDone = state.completedCases.map(id => {
+        const c = PRACTICAL_CASES.find(x => x.id === id);
+        return c ? c.title : id;
+      });
+      const today = new Date().toLocaleDateString(`uk-UA`);
+
+      return [
+        `ЗВІТ ПРО ВИКОНАННЯ ТРЕНАЖЕРА: GOOGLE ТАБЛИЦІ ТА EXCEL`,
+        `Дата: ${today}`,
+        `Учень/учениця: ${name}`,
+        `Клас: ${cls} (Обраний розділ: ${state.grade} клас)`,
+        `----------------------------------------------------`,
+        `РЕЗУЛЬТАТ ТЕСТУВАННЯ (${state.grade} клас): ${correctCnt} з ${questions.length} (${grade12} балів за 12-бальною шкалою)`,
+        `ПРАКТИЧНІ КЕЙСИ: ${casesDone.length ? casesDone.join(`, `) : `поки не зараховано`}`,
+        `ВИВЧЕНО ТЕМ: ${state.completedTopics.length} з ${totalTopics}`,
+        `----------------------------------------------------`,
+        `Деталі тесту:`,
+        ...details,
+        state.profile.comment.trim() ? `\nКоментар учня: ${state.profile.comment.trim()}` : ``
+      ].filter(Boolean).join(`\n`);
+    }
+
+    function updateExportPreview() {
+      const box = document.getElementById(`mail-preview-box`);
+      if (box) box.textContent = buildReportText();
+    }
+
+    function buildTextFallbackPdf(reportLines) {
+      const safeLines = (reportLines || []).map(ln => String(ln).replace(/[^\x20-\x7E]/g, `?`).replace(/[()\\]/g, `\\$&`));
+      const streamLines = [`BT`, `/F1 11 Tf`, `50 780 Td`, `15 TL`];
+      safeLines.slice(0, 44).forEach((ln, idx) => {
+        streamLines.push(idx === 0 ? `(${ln}) Tj` : `T* (${ln}) Tj`);
+      });
+      streamLines.push(`ET`);
+      const stream = streamLines.join(`\n`);
+      const objs = [
+        `1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`,
+        `2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n`,
+        `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`,
+        `4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n`,
+        `5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
+      ];
+      let pdf = `%PDF-1.4\n`;
+      const offs = [];
+      for (const o of objs) { offs.push(pdf.length); pdf += o; }
+      const xref = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      for (const off of offs) pdf += String(off).padStart(10, `0`) + ` 00000 n \n`;
+      pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+      return new Blob([pdf], { type: `application/pdf` });
+    }
+
+    function buildPdfFromCanvas(canvas, reportLines) {
+      const dataUrl = canvas && typeof canvas.toDataURL === `function` ? canvas.toDataURL(`image/jpeg`, 0.92) : null;
+      if (!dataUrl || typeof dataUrl !== `string` || !dataUrl.includes(`,`)) {
+        return buildTextFallbackPdf(reportLines);
+      }
+      const b64 = dataUrl.split(`,`)[1];
+      if (!b64) return buildTextFallbackPdf(reportLines);
+      const binStr = atob(b64);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+      const pageW = 595, pageH = 842; // A4 in points
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [];
+      let length = 0;
+
+      function pushStr(s) {
+        const b = enc.encode(s);
+        chunks.push(b);
+        length += b.length;
+      }
+      function pushBytes(b) {
+        chunks.push(b);
+        length += b.length;
+      }
+
+      pushStr(`%PDF-1.4\n`);
+      const objects = [
+        () => `1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`,
+        () => `2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n`,
+        () => `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`,
+        () => {
+          pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+          pushBytes(imgBytes);
+          pushStr(`\nendstream\nendobj\n`);
+          return null;
+        },
+        () => {
+          const stream = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+          return `5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`;
+        }
+      ];
+
+      for (const fn of objects) {
+        offsets.push(length);
+        const s = fn();
+        if (s !== null) pushStr(s);
+      }
+
+      const xrefStart = length;
+      pushStr(`xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`);
+      for (const off of offsets) {
+        pushStr(String(off).padStart(10, `0`) + ` 00000 n \n`);
+      }
+      pushStr(`trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(chunks, { type: `application/pdf` });
+    }
+
+    function downloadPdfReport() {
+      const canvas = document.createElement(`canvas`);
+      canvas.width = 1240;
+      canvas.height = 1754;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const bg = styles.getPropertyValue(`--background`).trim() || `#ffffff`;
+      const ink = styles.getPropertyValue(`--on-surface`).trim() || `#161616`;
+      const muted = styles.getPropertyValue(`--on-surface-variant`).trim() || `#525252`;
+      const blue = styles.getPropertyValue(`--primary`).trim() || `#0f62fe`;
+      const layerBg = styles.getPropertyValue(`--surface-container`).trim() || `#f4f4f4`;
+      const ruleCol = styles.getPropertyValue(`--outline-variant`).trim() || `#e0e0e0`;
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Top blue bar
+      ctx.fillStyle = blue;
+      ctx.fillRect(72, 72, canvas.width - 144, 8);
+
+      ctx.fillStyle = ink;
+      ctx.font = `600 34px "IBM Plex Sans", sans-serif`;
+      ctx.fillText(`Звіт про виконання тренажера`, 72, 140);
+      ctx.font = `400 22px "IBM Plex Sans", sans-serif`;
+      ctx.fillStyle = muted;
+      ctx.fillText(`Google Таблиці та MS Excel • Інформатика ${state.grade} клас`, 72, 178);
+
+      // Summary Box
+      ctx.fillStyle = layerBg;
+      ctx.fillRect(72, 215, canvas.width - 144, 150);
+      const lines = buildReportText().split(`\n`);
+
+      let y = 260;
+      ctx.fillStyle = ink;
+      ctx.font = `500 22px "IBM Plex Sans", sans-serif`;
+      lines.slice(1, 5).forEach(ln => {
+        ctx.fillText(ln, 96, y);
+        y += 32;
+      });
+
+      y = 420;
+      ctx.strokeStyle = ruleCol;
+      ctx.lineWidth = 2;
+      lines.slice(5).forEach(ln => {
+        if (ln.startsWith(`---`)) {
+          ctx.beginPath();
+          ctx.moveTo(72, y - 10);
+          ctx.lineTo(canvas.width - 72, y - 10);
+          ctx.stroke();
+          y += 24;
+          return;
+        }
+        ctx.fillStyle = ln.startsWith(`РЕЗУЛЬТАТ`) ? blue : ink;
+        ctx.font = ln.startsWith(`РЕЗУЛЬТАТ`) ? `600 24px "IBM Plex Sans", sans-serif` : `400 21px "IBM Plex Sans", sans-serif`;
+        ctx.fillText(ln.slice(0, 82), 72, y);
+        y += 34;
+      });
+
+      const pdfBlob = buildPdfFromCanvas(canvas, lines);
+      const url = typeof URL !== `undefined` && typeof URL.createObjectURL === `function` ? URL.createObjectURL(pdfBlob) : null;
+      if (url) {
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `zvit_tabytsi_${state.grade}klas.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      const st = document.getElementById(`export-status`);
+      if (st) st.textContent = `Файл zvit_tabytsi_${state.grade}klas.pdf сформовано та завантажено.`;
+    }
+
+    function printReport() {
+      window.print();
+    }
+
+    function exportQuizCsv() {
+      const report = buildReportText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: `\uFEFF` + report,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `zvit_${state.grade}klas.csv`
+        });
+      }
+    }
+
+    function sendEmailToTeacher() {
+      const emailInput = document.getElementById(`teacher-email`);
+      const st = document.getElementById(`export-status`);
+      const email = emailInput ? emailInput.value.trim() : ``;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (emailInput) emailInput.classList.add(`is-error`);
+        if (st) st.textContent = `Вкажіть коректну електронну адресу вчителя (наприклад, teacher@school.ua).`;
+        return;
+      }
+      if (emailInput) emailInput.classList.remove(`is-error`);
+      const subj = encodeURIComponent(`Звіт з інформатики (${state.grade} кл.): ${state.profile.name || `Учень`}`);
+      const body = encodeURIComponent(buildReportText());
+      const mailLink = document.createElement(`a`);
+      mailLink.href = `mailto:${email}?subject=${subj}&body=${body}`;
+      document.body.appendChild(mailLink);
+      mailLink.click();
+      document.body.removeChild(mailLink);
+      if (st) st.textContent = `Відкрито поштовий клієнт для надсилання на ${email}. Якщо пошта не відкрилася, скористайтеся кнопкою «Скопіювати текст звіту».`;
+    }
+
+    function copyReportText() {
+      const txt = buildReportText();
+      const st = document.getElementById(`export-status`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (st) st.textContent = `Текст звіту скопійовано в буфер обміну — вставте його у лист вчителю.`;
+        });
+      } else {
+        if (st) st.textContent = `Виділіть і скопіюйте текст із вікна попереднього перегляду нижче.`;
+      }
+    }
+
+    /* ============================================================
+       11. INITIALIZATION
+       ============================================================ */
+    function renderAll() {
+      [7, 8, 9].forEach(g => {
+        const btn = document.getElementById(`grade-tab-${g}`);
+        if (btn) btn.classList.toggle(`is-active`, state.grade === g);
+      });
+      const diffSel = document.getElementById(`difficulty-select`);
+      if (diffSel) diffSel.value = state.difficulty;
+
+      selectPlatform(state.platform);
+      renderTopicsNav();
+      renderTopicBody();
+      renderCaseStrip();
+      renderCaseBanner();
+      renderSpreadsheet();
+      renderLiveChart();
+      renderQuiz();
+      updateProgressUI();
+      updateExportPreview();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function initApp() {
+      let restored = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          restored = await window.notebookAppApi.getAppState();
+        } catch (e) {
+          restored = null;
+        }
+      }
+      if (restored && typeof restored === `object`) {
+        if (restored.grade) state.grade = restored.grade;
+        if (restored.difficulty) state.difficulty = restored.difficulty;
+        if (restored.platform) state.platform = restored.platform;
+        if (typeof restored.activeTopicIdx === `number`) state.activeTopicIdx = restored.activeTopicIdx;
+        if (Array.isArray(restored.completedTopics)) state.completedTopics = restored.completedTopics;
+        if (Array.isArray(restored.completedCases)) state.completedCases = restored.completedCases;
+        if (restored.quizAnswers) state.quizAnswers = restored.quizAnswers;
+        if (restored.quizChecked) state.quizChecked = restored.quizChecked;
+        if (typeof restored.quizIndex === `number`) state.quizIndex = restored.quizIndex;
+        if (restored.activeCaseId) state.activeCaseId = restored.activeCaseId;
+        if (restored.condFmt) state.condFmt = restored.condFmt;
+        if (restored.gridCells && Object.keys(restored.gridCells).length) state.gridCells = restored.gridCells;
+        if (restored.namedCells) state.namedCells = restored.namedCells;
+        if (restored.profile) state.profile = Object.assign(state.profile, restored.profile);
+      }
+
+      if (!Object.keys(state.gridCells).length) {
+        loadCase(state.activeCaseId, false);
+      } else {
+        const c = PRACTICAL_CASES.find(x => x.id === state.activeCaseId);
+        if (c && c.chart) {
+          const cType = document.getElementById(`chart-type`);
+          const cTitle = document.getElementById(`chart-title-input`);
+          const cLabels = document.getElementById(`chart-labels-range`);
+          const cVals = document.getElementById(`chart-values-range`);
+          if (cType) cType.value = c.chart.type;
+          if (cTitle) cTitle.value = c.chart.title;
+          if (cLabels) cLabels.value = c.chart.labels;
+          if (cVals) cVals.value = c.chart.values;
+        }
+      }
+
+      const sn = document.getElementById(`student-name`);
+      const sc = document.getElementById(`student-class`);
+      const te = document.getElementById(`teacher-email`);
+      const cm = document.getElementById(`student-comment`);
+      if (sn) sn.value = state.profile.name || ``;
+      if (sc) sc.value = state.profile.className || ``;
+      if (te) te.value = state.profile.email || ``;
+      if (cm) cm.value = state.profile.comment || ``;
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
